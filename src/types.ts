@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   description: string;
   fullDescription: string;
-  category: 'React' | 'React Native' | 'UI/UX' | 'Full Stack' | 'Tools';
+  category: 'React' | 'React Native' | 'UI/UX' | 'Full Stack' | 'Tools' | 'AI & Web' | string;
   tags: string[];
   image: string;
   demoUrl?: string;

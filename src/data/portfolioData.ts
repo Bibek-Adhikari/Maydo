@@ -245,86 +245,89 @@ export const TECH_SKILLS: TechSkill[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: "portfolio-v2",
-    title: "Personal Portfolio Website",
-    description: "A sleek, responsive developer portfolio featuring interactive typing effects, live GitHub stats, theme customization, and an integrated CLI resume.",
-    fullDescription: "Built with React, Vite, TailwindCSS, and Framer Motion. Showcases personal projects, learning achievements, live GitHub statistics, and interactive developer tools with high aesthetic standards.",
+    id: "chat-adk",
+    title: "ChatADK",
+    description: "AI-Powered Assistant Platform",
+    fullDescription: "Your AI-powered assistant to ask anything, build anything, and create anything. Features CodeAdk (Advanced Compiler), PhotoAdk (AI Image Editor), and ConverterAdk (Polyglot System).",
+    category: "AI & Web",
+    tags: ["React", "AI", "Vercel"],
+    image: "https://image.thum.io/get/width/800/crop/600/viewportWidth/1200/https://chatadk.vercel.app/",
+    demoUrl: "https://chatadk.vercel.app/",
+    githubUrl: "https://github.com/Bibek-Adhikari/ChatADK",
+    featured: true,
+    highlights: [
+      "CodeAdk - Advanced Compiler & Execution engine",
+      "PhotoAdk - AI Image Editor & Generator",
+      "ConverterAdk - Polyglot file & code converter",
+      "Streaming real-time AI conversations"
+    ]
+  },
+  {
+    id: "discover-nepal",
+    title: "Discover Nepal",
+    description: "Travel & Tourism Showcase",
+    fullDescription: "From the world's highest peaks to ancient temples — explore Nepal's diverse landscapes and rich culture. Features destinations like Annapurna, Everest, Pokhara, Chitwan, Kathmandu Valley, and Bhaktapur.",
     category: "React",
-    tags: ["React", "TypeScript", "TailwindCSS", "Motion", "Vite"],
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-    demoUrl: "https://bibekadhikari.tech",
-    githubUrl: "https://github.com/Bibek-Adhikari/Bibek-Adhikari",
+    tags: ["React", "Tailwind", "Vercel"],
+    image: "https://image.thum.io/get/width/800/crop/600/viewportWidth/1200/https://discovernepal.vercel.app/",
+    demoUrl: "https://discovernepal.vercel.app/",
+    githubUrl: "https://github.com/Bibek-Adhikari/DiscoverNepal",
     featured: true,
     highlights: [
-      "Custom typing animation banner",
-      "Interactive CLI Terminal for resume exploration",
-      "Dynamic GitHub Stats & Contribution graph display",
-      "Responsive glassmorphism UI & custom theme colors"
+      "Himalayan trekking trail guides (Annapurna, Everest)",
+      "Cultural landmark highlights across Kathmandu Valley",
+      "Interactive travel itineraries and destination showcases"
     ]
   },
   {
-    id: "webcrack-dev-hub",
-    title: "WebCrack Learning Hub",
-    description: "Educational portal & video project showcase built for @web_crack YouTube channel community.",
-    fullDescription: "An interactive code snippet library and web dev tutorial platform designed to help beginner developers learn HTML, CSS, JavaScript, and React with live code previews and downloadable templates.",
-    category: "Full Stack",
-    tags: ["React", "Firebase", "TailwindCSS", "YouTube API"],
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
-    demoUrl: "https://youtube.com/@web_crack",
-    githubUrl: "https://github.com/Bibek-Adhikari",
+    id: "bca-nepal",
+    title: "BCA Nepal",
+    description: "TU BCA Study Hub",
+    fullDescription: "A dedicated study platform for Tribhuvan University BCA students. Browse semester-specific subjects, open YouTube lectures, and study notes grouped by subject & unit.",
+    category: "Education",
+    tags: ["React", "Education", "Vercel"],
+    image: "https://image.thum.io/get/width/800/crop/600/viewportWidth/1200/https://bcanepal.vercel.app/",
+    demoUrl: "https://bcanepal.vercel.app/",
+    githubUrl: "https://github.com/Bibek-Adhikari/BCANepal",
     featured: true,
     highlights: [
-      "Categorized tutorial videos & source code links",
-      "Interactive code playground & cheat sheets",
-      "User feedback submission & project requests"
+      "Semester 1 to 8 organized subject course study materials",
+      "Integrated YouTube video lectures by subject and unit",
+      "TU curriculum notes, past papers & reference guides"
     ]
   },
   {
-    id: "react-native-tasker",
-    title: "Mobile Task & Habit Planner",
-    description: "Cross-platform mobile app for tracking BCA coursework, daily coding streaks, and project deadlines.",
-    fullDescription: "Developed using React Native and Expo. Features local offline storage, push reminder notifications, streak counters, and clean minimalistic UI designed specifically for computer science students.",
-    category: "React Native",
-    tags: ["React Native", "Expo", "AsyncStorage", "UI/UX"],
-    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
-    githubUrl: "https://github.com/Bibek-Adhikari",
+    id: "cs-map",
+    title: "CS Map",
+    description: "Comprehensive CS Learning Platform",
+    fullDescription: "Master core BCA concepts across 5 subjects, 30 units, and 288+ learning hours. Covers Digital Logic, C Programming, CS Fundamentals, Professional Communication, and Mathematics — with progress tracking and interactive quizzes.",
+    category: "React",
+    tags: ["React", "Quiz", "Vercel"],
+    image: "https://image.thum.io/get/width/800/crop/600/viewportWidth/1200/https://csmap.vercel.app/",
+    demoUrl: "https://csmap.vercel.app/",
+    githubUrl: "https://github.com/Bibek-Adhikari/CSMap",
     featured: true,
     highlights: [
-      "Cross-platform support (Android & iOS)",
-      "Daily coding streak system",
-      "Semester course progress visualization"
+      "5 Core Subjects & 30 Units structured roadmap",
+      "288+ learning hours curriculum with progress tracking",
+      "Interactive practice quizzes & knowledge checkpoints"
     ]
   },
   {
-    id: "ui-glass-components",
-    title: "Glassmorphism UI Component Library",
-    description: "A collection of modern, accessible UI components with frosted glass visual effects and smooth physics.",
-    fullDescription: "Design exploration showcasing custom buttons, modal dialogs, navigation bars, and stats cards built with pure TailwindCSS and Framer Motion.",
-    category: "UI/UX",
-    tags: ["UI/UX", "Figma", "TailwindCSS", "CSS3"],
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    githubUrl: "https://github.com/Bibek-Adhikari",
-    featured: false,
+    id: "binayak-suppliers",
+    title: "Binayak Suppliers",
+    description: "Construction Materials Business Website",
+    fullDescription: "A bilingual (Nepali/English) business website for Binayak Suppliers, a trusted construction materials provider in Jhapa, Nepal. Showcasing 10+ years of service, 5000+ satisfied customers, and quality products like cement, rods, pipes, paints, and electrical supplies.",
+    category: "Business",
+    tags: ["React", "Tailwind", "Vercel"],
+    image: "https://image.thum.io/get/width/1200/crop/600/viewportWidth/1400/https://binayaksuppliers.vercel.app/ne",
+    demoUrl: "https://binayaksuppliers.vercel.app/ne",
+    githubUrl: "https://github.com/Bibek-Adhikari/BinayakSuppliers",
+    featured: true,
     highlights: [
-      "20+ reusable React UI components",
-      "Fully WCAG contrast compliant",
-      "Copy-paste utility code snippets"
-    ]
-  },
-  {
-    id: "bca-notes-portal",
-    title: "BCA Semester Study Notes App",
-    description: "Collaborative study note repository for BCA 1st and 2nd Semester students in Nepal.",
-    fullDescription: "Built with Supabase and React. Allows computer application students to share subject notes, lab reports, previous exam questions, and solution keys.",
-    category: "Full Stack",
-    tags: ["React", "Supabase", "PostgreSQL", "TailwindCSS"],
-    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
-    githubUrl: "https://github.com/Bibek-Adhikari",
-    featured: false,
-    highlights: [
-      "PDF viewer and download manager",
-      "Subject-wise categorization for BCA syllabus",
-      "Community contribution rating system"
+      "Bilingual Nepali/English language interface (/ne)",
+      "Catalog for cement, rods, pipes, paints & electricals",
+      "10+ years experience & 5000+ customer trust showcase"
     ]
   }
 ];
