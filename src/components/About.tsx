@@ -194,20 +194,24 @@ export const About: React.FC<AboutProps> = ({ theme }) => {
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">
+                  <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full border ${
+                    theme === 'light'
+                      ? 'bg-slate-100 text-indigo-700 border-slate-200'
+                      : 'bg-slate-800 text-cyan-300 border-slate-700'
+                  }`}>
                     {sem.period}
                   </span>
                   
                   {sem.status === 'Completed' ? (
-                    <span className="flex items-center gap-1 text-xs text-emerald-400 font-medium">
+                    <span className="flex items-center gap-1 text-xs text-emerald-500 font-semibold">
                       <CheckCircle2 className="w-4 h-4" /> Completed
                     </span>
                   ) : sem.status === 'In Progress' ? (
-                    <span className="flex items-center gap-1 text-xs text-amber-400 font-medium animate-pulse">
+                    <span className="flex items-center gap-1 text-xs text-amber-500 font-semibold animate-pulse">
                       <Clock className="w-4 h-4" /> Active Now
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-400 font-medium">
+                    <span className={`text-xs font-medium ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
                       Upcoming
                     </span>
                   )}
@@ -225,7 +229,11 @@ export const About: React.FC<AboutProps> = ({ theme }) => {
                   {sem.skillsLearned.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                      className={`text-xs font-mono px-2.5 py-1 rounded-md border ${
+                        theme === 'light'
+                          ? 'bg-slate-100 text-slate-800 border-slate-200 font-medium'
+                          : 'bg-slate-800/80 text-slate-300 border-slate-700/60'
+                      }`}
                     >
                       {skill}
                     </span>

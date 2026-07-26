@@ -118,11 +118,15 @@ export const TechStack: React.FC<TechStackProps> = ({ theme }) => {
                   />
                   <button
                     onClick={() => handleCopyBadge(skill.badgeUrl, skill.name)}
-                    className="p-1.5 rounded-lg bg-slate-800/80 text-slate-400 hover:text-white transition-colors"
+                    className={`p-1.5 rounded-lg transition-colors ${
+                      theme === 'light'
+                        ? 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+                        : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                    }`}
                     title="Copy Shield Badge Markdown"
                   >
                     {copiedBadge === skill.name ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -134,7 +138,7 @@ export const TechStack: React.FC<TechStackProps> = ({ theme }) => {
                   <h3 className={`text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                     {skill.name}
                   </h3>
-                  <span className="text-xs font-mono text-cyan-400">
+                  <span className={`text-xs font-mono font-semibold ${theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'}`}>
                     {skill.category}
                   </span>
                 </div>
@@ -147,12 +151,14 @@ export const TechStack: React.FC<TechStackProps> = ({ theme }) => {
                 {/* Proficiency Level Bar */}
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className={theme === 'light' ? 'text-slate-500' : 'text-slate-400'}>
+                    <span className={theme === 'light' ? 'text-slate-600 font-medium' : 'text-slate-400'}>
                       Proficiency
                     </span>
-                    <span className="text-cyan-400 font-semibold">{skill.level}%</span>
+                    <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-semibold'}>{skill.level}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div className={`w-full h-1.5 rounded-full overflow-hidden ${
+                    theme === 'light' ? 'bg-slate-200' : 'bg-slate-800'
+                  }`}>
                     <div
                       className="h-full rounded-full transition-all duration-700 ease-out bg-gradient-to-r from-cyan-400 to-indigo-500"
                       style={{ width: `${skill.level}%` }}

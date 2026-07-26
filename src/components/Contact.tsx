@@ -63,22 +63,28 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                 : 'bg-slate-900/90 border-slate-800'
             }`}>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
+                <span className={`text-xs font-mono font-bold uppercase tracking-wider ${
+                  theme === 'light' ? 'text-slate-600' : 'text-slate-400'
+                }`}>
                   Direct Email Contact
                 </span>
                 <button
                   onClick={handleCopyEmail}
-                  className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white flex items-center gap-1 transition-colors"
+                  className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1 transition-colors ${
+                    theme === 'light'
+                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                      : 'bg-slate-800 text-slate-300 hover:text-white'
+                  }`}
                   title="Copy Email Address"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span className="text-emerald-600 font-semibold">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                      <Copy className="w-3.5 h-3.5 text-cyan-500" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -87,12 +93,16 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
 
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="text-lg font-bold font-mono text-cyan-400 hover:underline break-all"
+                className={`text-lg font-bold font-mono hover:underline break-all ${
+                  theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'
+                }`}
               >
                 {PROFILE.email}
               </a>
 
-              <div className="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+              <div className={`mt-4 pt-4 border-t text-xs flex items-center gap-2 ${
+                theme === 'light' ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'
+              }`}>
                 <MapPin className="w-4 h-4 text-rose-500" />
                 <span>Based in Nepal 🇳🇵 (BCA Student)</span>
               </div>
@@ -136,18 +146,20 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
             }`}>
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white">Official Portfolio Website</h4>
+                  <h4 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>Official Portfolio Website</h4>
                   <a
                     href={PROFILE.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1 mt-1"
+                    className={`text-xs font-mono font-medium hover:underline flex items-center gap-1 mt-1 ${
+                      theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'
+                    }`}
                   >
                     <span>{PROFILE.website}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
-                <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-500">
                   <Globe className="w-6 h-6" />
                 </div>
               </div>
@@ -164,17 +176,17 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
             }`}>
               
               <div className="flex items-center gap-2 mb-6">
-                <MessageSquare className="w-5 h-5 text-cyan-400" />
+                <MessageSquare className="w-5 h-5 text-cyan-500" />
                 <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                   Send a Direct Message
                 </h3>
               </div>
 
               {submitted ? (
-                <div className="p-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-center space-y-3">
-                  <Check className="w-8 h-8 text-emerald-400 mx-auto" />
+                <div className="p-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-center space-y-3">
+                  <Check className="w-8 h-8 text-emerald-500 mx-auto" />
                   <h4 className="text-lg font-bold">Message Draft Opened!</h4>
-                  <p className="text-xs text-slate-300">
+                  <p className={`text-xs ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                     Your default mail client has opened with the draft prepared for <strong>{PROFILE.email}</strong>. You can also send an email manually anytime!
                   </p>
                   <button
@@ -188,7 +200,9 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-400 mb-1">
+                      <label className={`block text-xs font-semibold mb-1 ${
+                        theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                      }`}>
                         Your Name *
                       </label>
                       <input
@@ -199,14 +213,16 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                           theme === 'light'
-                            ? 'bg-slate-50 border-slate-300 text-slate-900'
-                            : 'bg-slate-950 border-slate-800 text-white'
+                            ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
+                            : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
                         }`}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-400 mb-1">
+                      <label className={`block text-xs font-semibold mb-1 ${
+                        theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                      }`}>
                         Your Email *
                       </label>
                       <input
@@ -217,15 +233,17 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                           theme === 'light'
-                            ? 'bg-slate-50 border-slate-300 text-slate-900'
-                            : 'bg-slate-950 border-slate-800 text-white'
+                            ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
+                            : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
                         }`}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 mb-1">
+                    <label className={`block text-xs font-semibold mb-1 ${
+                      theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                    }`}>
                       Subject
                     </label>
                     <input
@@ -235,14 +253,16 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                         theme === 'light'
-                          ? 'bg-slate-50 border-slate-300 text-slate-900'
-                          : 'bg-slate-950 border-slate-800 text-white'
+                          ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
+                          : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
                       }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 mb-1">
+                    <label className={`block text-xs font-semibold mb-1 ${
+                      theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                    }`}>
                       Message *
                     </label>
                     <textarea
@@ -253,8 +273,8 @@ export const Contact: React.FC<ContactProps> = ({ theme }) => {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                         theme === 'light'
-                          ? 'bg-slate-50 border-slate-300 text-slate-900'
-                          : 'bg-slate-950 border-slate-800 text-white'
+                          ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
+                          : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
                       }`}
                     />
                   </div>

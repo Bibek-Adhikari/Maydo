@@ -120,8 +120,10 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                 {/* Key Highlights */}
                 <ul className="space-y-1.5 mb-5 text-xs">
                   {project.highlights.slice(0, 2).map((h, i) => (
-                    <li key={i} className="flex items-start gap-1.5 text-slate-400">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
+                    <li key={i} className={`flex items-start gap-1.5 ${
+                      theme === 'light' ? 'text-slate-700 font-medium' : 'text-slate-400'
+                    }`}>
+                      <Check className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -132,7 +134,11 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700/60"
+                      className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${
+                        theme === 'light'
+                          ? 'bg-slate-100 text-slate-800 border-slate-200 font-medium'
+                          : 'bg-slate-800 text-slate-300 border-slate-700/60'
+                      }`}
                     >
                       {tag}
                     </span>
@@ -140,10 +146,14 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <div className={`pt-4 border-t flex items-center justify-between gap-2 ${
+                  theme === 'light' ? 'border-slate-100' : 'border-slate-800/80'
+                }`}>
                   <button
                     onClick={() => setSelectedProject(project)}
-                    className="text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
+                    className={`text-xs font-semibold flex items-center gap-1 transition-colors ${
+                      theme === 'light' ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
+                    }`}
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Details</span>
@@ -155,7 +165,11 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                        className={`p-2 rounded-lg transition-colors ${
+                          theme === 'light'
+                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white'
+                        }`}
                         title="View GitHub Repository"
                       >
                         <Github className="w-4 h-4" />
@@ -166,7 +180,11 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 hover:text-emerald-300 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
+                        className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
+                          theme === 'light'
+                            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
+                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border-emerald-500/30'
+                        }`}
                         title={`Visit Live App: ${project.demoUrl}`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -189,7 +207,11 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+                className={`relative w-full max-w-2xl border rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col ${
+                  theme === 'light'
+                    ? 'bg-white border-slate-200 text-slate-900'
+                    : 'bg-slate-900 border-slate-800 text-white'
+                }`}
               >
                 {/* Header Image */}
                 <div className="relative h-56 bg-slate-950">
@@ -209,7 +231,7 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                 {/* Modal Body */}
                 <div className="p-6 overflow-y-auto space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 border border-cyan-500/30 font-semibold">
                       {selectedProject.category}
                     </span>
                     {selectedProject.demoUrl && (
@@ -217,7 +239,7 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                         href={selectedProject.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1"
+                        className="text-xs font-mono text-cyan-600 hover:underline flex items-center gap-1 font-medium"
                       >
                         <span>{selectedProject.demoUrl}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -225,22 +247,24 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                     )}
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white">
+                  <h3 className={`text-2xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                     {selectedProject.title}
                   </h3>
 
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className={`text-sm leading-relaxed ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                     {selectedProject.fullDescription}
                   </p>
 
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    <h4 className={`text-xs font-bold uppercase tracking-wider mb-2 ${
+                      theme === 'light' ? 'text-slate-600' : 'text-slate-400'
+                    }`}>
                       Key Capabilities & Highlights
                     </h4>
-                    <ul className="space-y-2 text-xs text-slate-300">
+                    <ul className={`space-y-2 text-xs ${theme === 'light' ? 'text-slate-800' : 'text-slate-300'}`}>
                       {selectedProject.highlights.map((h, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -248,12 +272,21 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    <h4 className={`text-xs font-bold uppercase tracking-wider mb-2 ${
+                      theme === 'light' ? 'text-slate-600' : 'text-slate-400'
+                    }`}>
                       Technologies Used
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedProject.tags.map((t) => (
-                        <span key={t} className="px-3 py-1 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700">
+                        <span
+                          key={t}
+                          className={`px-3 py-1 rounded-lg text-xs font-mono border ${
+                            theme === 'light'
+                              ? 'bg-slate-100 text-slate-800 border-slate-200 font-medium'
+                              : 'bg-slate-800 text-slate-200 border-slate-700'
+                          }`}
+                        >
                           {t}
                         </span>
                       ))}
@@ -262,13 +295,19 @@ export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
                 </div>
 
                 {/* Modal Footer Actions */}
-                <div className="p-4 bg-slate-950/80 border-t border-slate-800 flex items-center justify-end gap-3">
+                <div className={`p-4 border-t flex items-center justify-end gap-3 ${
+                  theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
+                }`}>
                   {selectedProject.githubUrl && (
                     <a
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white flex items-center gap-2"
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+                        theme === 'light'
+                          ? 'bg-slate-200 hover:bg-slate-300 text-slate-900'
+                          : 'bg-slate-800 hover:bg-slate-700 text-white'
+                      }`}
                     >
                       <Github className="w-4 h-4" />
                       <span>View GitHub Code</span>

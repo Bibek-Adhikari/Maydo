@@ -41,12 +41,16 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           
           {/* Subtabs */}
-          <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div className={`flex items-center gap-2 p-1 rounded-xl border ${
+            theme === 'light' ? 'bg-slate-100 border-slate-200' : 'bg-slate-900/80 border-slate-800'
+          }`}>
             <button
               onClick={() => setActiveSubTab('overview')}
               className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 activeSubTab === 'overview'
                   ? 'bg-purple-600 text-white shadow'
+                  : theme === 'light'
+                  ? 'text-slate-600 hover:text-slate-900'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -58,6 +62,8 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
               className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 activeSubTab === 'graph'
                   ? 'bg-purple-600 text-white shadow'
+                  : theme === 'light'
+                  ? 'text-slate-600 hover:text-slate-900'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -69,6 +75,8 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
               className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 activeSubTab === 'trophies'
                   ? 'bg-purple-600 text-white shadow'
+                  : theme === 'light'
+                  ? 'text-slate-600 hover:text-slate-900'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -81,10 +89,14 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
           <div className="flex items-center gap-3">
             <button
               onClick={handleRefresh}
-              className="px-3 py-2 rounded-xl text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center gap-1.5 transition-colors"
+              className={`px-3 py-2 rounded-xl text-xs font-mono border flex items-center gap-1.5 transition-colors ${
+                theme === 'light'
+                  ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+              }`}
               title="Refresh GitHub Widgets"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
+              <RefreshCw className="w-3.5 h-3.5 text-cyan-500" />
               <span>Reload Widgets</span>
             </button>
 
@@ -108,14 +120,18 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* GitHub Readme Stats */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col items-center justify-center overflow-x-auto">
-                <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-4 self-start flex items-center gap-1.5">
-                  <BarChart2 className="w-4 h-4 text-cyan-400" />
+              <div className={`p-4 sm:p-6 rounded-2xl border shadow-xl flex flex-col items-center justify-center overflow-x-auto ${
+                theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+              }`}>
+                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-4 self-start flex items-center gap-1.5 ${
+                  theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                }`}>
+                  <BarChart2 className="w-4 h-4 text-cyan-500" />
                   <span>GitHub Profile Metrics</span>
                 </h3>
                 <img
-                  key={`stats-${reloadKey}`}
-                  src={`https://github-readme-stats.shion.dev/api?username=${username}&theme=github_dark&show_icons=true&hide_border=true&cache_bust=${reloadKey}`}
+                  key={`stats-${reloadKey}-${theme}`}
+                  src={`https://github-readme-stats.shion.dev/api?username=${username}&theme=${theme === 'light' ? 'default' : 'github_dark'}&show_icons=true&hide_border=true&cache_bust=${reloadKey}`}
                   alt="Bibek Adhikari GitHub Stats"
                   className="max-w-full rounded-xl"
                   loading="lazy"
@@ -123,14 +139,18 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
               </div>
 
               {/* GitHub Streak Stats */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col items-center justify-center overflow-x-auto">
-                <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-4 self-start flex items-center gap-1.5">
-                  <Flame className="w-4 h-4 text-amber-400" />
+              <div className={`p-4 sm:p-6 rounded-2xl border shadow-xl flex flex-col items-center justify-center overflow-x-auto ${
+                theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+              }`}>
+                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-4 self-start flex items-center gap-1.5 ${
+                  theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                }`}>
+                  <Flame className="w-4 h-4 text-amber-500" />
                   <span>Contribution Streak</span>
                 </h3>
                 <img
-                  key={`streak-${reloadKey}`}
-                  src={`https://streak-stats.demolab.com?user=${username}&theme=github-dark&hide_border=true&cache_bust=${reloadKey}`}
+                  key={`streak-${reloadKey}-${theme}`}
+                  src={`https://streak-stats.demolab.com?user=${username}&theme=${theme === 'light' ? 'default' : 'github-dark'}&hide_border=true&cache_bust=${reloadKey}`}
                   alt="Bibek Adhikari GitHub Streak"
                   className="max-w-full rounded-xl"
                   loading="lazy"
@@ -142,13 +162,17 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Top Languages */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col items-center justify-center overflow-x-auto">
-                <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-4 self-start">
+              <div className={`p-4 sm:p-6 rounded-2xl border shadow-xl flex flex-col items-center justify-center overflow-x-auto ${
+                theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+              }`}>
+                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-4 self-start ${
+                  theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                }`}>
                   Most Used Languages
                 </h3>
                 <img
-                  key={`langs-${reloadKey}`}
-                  src={`https://github-readme-stats.shion.dev/api/top-langs/?username=${username}&layout=compact&theme=github_dark&hide_border=true&cache_bust=${reloadKey}`}
+                  key={`langs-${reloadKey}-${theme}`}
+                  src={`https://github-readme-stats.shion.dev/api/top-langs/?username=${username}&layout=compact&theme=${theme === 'light' ? 'default' : 'github_dark'}&hide_border=true&cache_bust=${reloadKey}`}
                   alt="Bibek Adhikari Top Languages"
                   className="max-w-full rounded-xl"
                   loading="lazy"
@@ -156,13 +180,17 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
               </div>
 
               {/* Top Contributed Repositories */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col items-center justify-center overflow-x-auto">
-                <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-4 self-start">
+              <div className={`p-4 sm:p-6 rounded-2xl border shadow-xl flex flex-col items-center justify-center overflow-x-auto ${
+                theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+              }`}>
+                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-4 self-start ${
+                  theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+                }`}>
                   Top Contributed Repositories
                 </h3>
                 <img
-                  key={`repos-${reloadKey}`}
-                  src={`https://github-contributor-stats.vercel.app/api?username=${username}&limit=5&theme=github_dark&combine_all_yearly_contributions=true&cache_bust=${reloadKey}`}
+                  key={`repos-${reloadKey}-${theme}`}
+                  src={`https://github-contributor-stats.vercel.app/api?username=${username}&limit=5&theme=${theme === 'light' ? 'default' : 'github_dark'}&combine_all_yearly_contributions=true&cache_bust=${reloadKey}`}
                   alt="Top Contributed Repositories"
                   className="max-w-full rounded-xl"
                   loading="lazy"
@@ -178,13 +206,17 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
           <div className="space-y-8">
             
             {/* Activity Graph */}
-            <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl overflow-x-auto text-center">
-              <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-4 text-left">
+            <div className={`p-4 sm:p-6 rounded-2xl border shadow-xl overflow-x-auto text-center ${
+              theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+            }`}>
+              <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-4 text-left ${
+                theme === 'light' ? 'text-slate-700' : 'text-slate-400'
+              }`}>
                 📈 GitHub Contribution Activity Graph
               </h3>
               <img
-                key={`graph-${reloadKey}`}
-                src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-dark&cache_bust=${reloadKey}`}
+                key={`graph-${reloadKey}-${theme}`}
+                src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=${theme === 'light' ? 'github-light' : 'github-dark'}&cache_bust=${reloadKey}`}
                 alt="Bibek Adhikari GitHub Contribution Graph"
                 className="w-full rounded-xl max-w-4xl mx-auto"
                 loading="lazy"
@@ -192,14 +224,18 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
             </div>
 
             {/* Snake Animation */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-slate-950 border border-slate-800 shadow-xl text-center">
-              <h3 className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-4 flex items-center justify-center gap-2">
+            <div className={`p-6 sm:p-8 rounded-2xl border shadow-xl text-center ${
+              theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-950 border-slate-800'
+            }`}>
+              <h3 className="text-xs font-mono font-bold text-emerald-500 uppercase tracking-wider mb-4 flex items-center justify-center gap-2">
                 <span>🐍 Contribution Snake</span>
               </h3>
-              <p className="text-xs text-slate-400 mb-6">
+              <p className={`text-xs mb-6 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                 An animated representation of GitHub commit activity feeding the contribution snake.
               </p>
-              <div className="flex justify-center bg-slate-900/80 p-6 rounded-xl border border-slate-800">
+              <div className={`flex justify-center p-6 rounded-xl border ${
+                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'
+              }`}>
                 <img
                   src="https://profile-readme-generator.com/assets/snake.svg"
                   alt="GitHub Contribution Snake Animation"
@@ -213,15 +249,17 @@ export const GitHubStats: React.FC<GitHubStatsProps> = ({ theme }) => {
 
         {/* Tab 3: GitHub Trophies */}
         {activeSubTab === 'trophies' && (
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl text-center overflow-x-auto">
-            <h3 className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-6 flex items-center justify-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
+          <div className={`p-6 sm:p-8 rounded-2xl border shadow-xl text-center overflow-x-auto ${
+            theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'
+          }`}>
+            <h3 className="text-xs font-mono font-bold text-amber-500 uppercase tracking-wider mb-6 flex items-center justify-center gap-2">
+              <Trophy className="w-4 h-4 text-amber-500" />
               <span>🏆 GitHub Profile Trophies</span>
             </h3>
             <div className="flex justify-center min-w-[320px]">
               <img
-                key={`trophies-${reloadKey}`}
-                src={`https://github-profile-trophy.vercel.app/?username=${username}&theme=algolia&no-frame=true&margin-w=8&cache_bust=${reloadKey}`}
+                key={`trophies-${reloadKey}-${theme}`}
+                src={`https://github-profile-trophy.vercel.app/?username=${username}&theme=${theme === 'light' ? 'flat' : 'algolia'}&no-frame=true&margin-w=8&cache_bust=${reloadKey}`}
                 alt="Bibek Adhikari GitHub Trophies"
                 className="max-w-full rounded-xl"
                 loading="lazy"

@@ -40,7 +40,11 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               href="https://github.com/Bibek-Adhikari"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-cyan-500/50 transition-colors"
+              className={`p-2 rounded-lg transition-colors border ${
+                theme === 'light'
+                  ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-cyan-500/50'
+              }`}
               title="GitHub"
             >
               <Github className="w-4 h-4" />
@@ -49,7 +53,11 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               href="https://linkedin.com/in/bibek-adhikari-24149b2b3"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-blue-500/50 transition-colors"
+              className={`p-2 rounded-lg transition-colors border ${
+                theme === 'light'
+                  ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-blue-500/50'
+              }`}
               title="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -58,7 +66,11 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               href="https://facebook.com/bibek.adhikari.9279807"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-blue-600/50 transition-colors"
+              className={`p-2 rounded-lg transition-colors border ${
+                theme === 'light'
+                  ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-blue-600/50'
+              }`}
               title="Facebook"
             >
               <Facebook className="w-4 h-4" />
@@ -67,7 +79,11 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               href="https://instagram.com/crazy_bibek22"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-pink-500/50 transition-colors"
+              className={`p-2 rounded-lg transition-colors border ${
+                theme === 'light'
+                  ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-pink-500/50'
+              }`}
               title="Instagram"
             >
               <Instagram className="w-4 h-4" />
@@ -76,7 +92,11 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               href="https://youtube.com/@web_crack"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-red-500/50 transition-colors"
+              className={`p-2 rounded-lg transition-colors border ${
+                theme === 'light'
+                  ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-red-500/50'
+              }`}
               title="YouTube (@web_crack)"
             >
               <Youtube className="w-4 h-4" />
@@ -85,21 +105,27 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
 
           {/* Right: Thanks & Scroll to top */}
           <div className="flex flex-col items-center md:items-end gap-2">
-            <span className="text-xs font-semibold text-amber-400">
+            <span className={`text-xs font-semibold ${theme === 'light' ? 'text-amber-700 font-bold' : 'text-amber-400'}`}>
               ⭐ Thanks for visiting my portfolio! ⭐
             </span>
             <button
               onClick={scrollToTop}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center gap-1.5 transition-colors"
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono border flex items-center gap-1.5 transition-colors ${
+                theme === 'light'
+                  ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+              }`}
             >
               <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-cyan-400" />
+              <ArrowUp className="w-3.5 h-3.5 text-cyan-500" />
             </button>
           </div>
 
         </div>
 
-        <div className="mt-8 pt-6 border-t border-slate-800/60 text-center text-xs text-slate-400">
+        <div className={`mt-8 pt-6 border-t text-center text-xs ${
+          theme === 'light' ? 'border-slate-200 text-slate-600 font-medium' : 'border-slate-800/60 text-slate-400'
+        }`}>
           <p>© {new Date().getFullYear()} Bibek Adhikari. Built with React, TypeScript, Vite & TailwindCSS in Nepal 🇳🇵.</p>
         </div>
 

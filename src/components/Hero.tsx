@@ -80,21 +80,35 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme }) => {
             className="lg:col-span-7 space-y-6"
           >
             {/* Status Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border bg-white/10 backdrop-blur-md border-white/20 text-white shadow-sm">
+            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border backdrop-blur-md shadow-sm ${
+              theme === 'light'
+                ? 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                : 'bg-white/10 border-white/20 text-white'
+            }`}>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span>Available for Freelance & Collaborative Projects</span>
             </div>
 
             {/* Greeting Title */}
             <div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md">
-                Hi 👋, I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-200">{PROFILE.name}</span>
+              <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight ${
+                theme === 'light' ? 'text-slate-900' : 'text-white drop-shadow-md'
+              }`}>
+                Hi 👋, I'm <span className={
+                  theme === 'light'
+                    ? 'bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 font-black'
+                    : 'bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-200'
+                }>{PROFILE.name}</span>
               </h1>
               
               {/* Animated Typewriter Title */}
               <div className="mt-4 h-12 flex items-center">
                 <span className={`text-xl sm:text-2xl font-mono font-semibold tracking-wide ${
-                  theme === 'cyber' ? 'text-cyan-400' : 'text-indigo-300'
+                  theme === 'light'
+                    ? 'text-indigo-600'
+                    : theme === 'cyber'
+                    ? 'text-cyan-400'
+                    : 'text-indigo-300'
                 }`}>
                   {displayText}
                   <span className="animate-pulse border-r-2 border-cyan-400 ml-1">&nbsp;</span>
@@ -106,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme }) => {
             <p className={`text-base sm:text-lg max-w-2xl leading-relaxed ${
               theme === 'light' ? 'text-slate-700' : 'text-slate-300'
             }`}>
-              🎓 <strong className="text-white font-semibold">BCA 2nd Semester Student</strong> from Nepal 🇳🇵 passionate about building modern, responsive web applications with <span className="text-cyan-400 font-medium">React</span>, <span className="text-cyan-400 font-medium">React Native</span>, and full-stack cloud tooling.
+              🎓 <strong className={theme === 'light' ? 'text-slate-900 font-bold' : 'text-white font-semibold'}>BCA 2nd Semester Student</strong> from Nepal 🇳🇵 passionate about building modern, responsive web applications with <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-medium'}>React</span>, <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-medium'}>React Native</span>, and full-stack cloud tooling.
             </p>
 
             {/* Profile Visitor Badge & Quick Socials */}
@@ -130,7 +144,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme }) => {
                   href="https://github.com/Bibek-Adhikari"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 transition-colors"
+                  className={`p-2 rounded-lg border transition-colors ${
+                    theme === 'light'
+                      ? 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300'
+                      : 'bg-slate-800/80 hover:bg-slate-700 text-white border-slate-700'
+                  }`}
                   title="GitHub Profile"
                 >
                   <Github className="w-5 h-5" />
