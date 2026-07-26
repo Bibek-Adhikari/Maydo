@@ -378,3 +378,62 @@ export const DEV_QUOTES: DevQuote[] = [
     author: "Kent Beck"
   }
 ];
+
+export const YOUTUBE_CHANNEL_DATA = {
+  channelId: "UCyCPv2rhsmL0hqHfBaj6S9g",
+  title: "Web Crack",
+  customUrl: "@web_crack",
+  description: "Official channel for Web Crack by Bibek Adhikari. Tech tutorials, web development projects, React & React Native guides, BCA Nepal study materials, and coding tips.",
+  subscriberCount: "1.2K+",
+  viewCount: "50K+",
+  videoCount: "25+",
+  avatarUrl: "https://github.com/Bibek-Adhikari.png",
+  bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80"
+};
+
+export const INITIAL_YOUTUBE_VIDEOS = [
+  {
+    id: "bca-notes-guide",
+    title: "BCA Nepal Study Platform - Complete Web Overview & Subject Notes",
+    description: "Explore the Tribhuvan University BCA Study platform built for BCA students in Nepal. Includes unit notes, syllabus breakdowns, and video lectures.",
+    publishedAt: "2024-03-15T00:00:00Z",
+    thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    url: "https://www.youtube.com/watch?v=bca-notes-guide",
+    views: "3.4K views",
+    duration: "12:45",
+    category: "BCA Nepal"
+  },
+  {
+    id: "react-portfolio-tutorial",
+    title: "Build a Modern Developer Portfolio with React, TypeScript & TailwindCSS",
+    description: "Step-by-step tutorial on crafting an interactive developer portfolio with dark/light themes, custom animations, and responsive components.",
+    publishedAt: "2024-02-20T00:00:00Z",
+    thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+    url: "https://www.youtube.com/watch?v=react-portfolio-tutorial",
+    views: "5.1K views",
+    duration: "24:10",
+    category: "Web Dev"
+  },
+  {
+    id: "chatadk-ai-demo",
+    title: "ChatADK - Building an AI Assistant with Code Compiler & Image Editor",
+    description: "In-depth walkthrough of ChatADK: an AI assistant featuring multi-language compilers, photo editing tools, and file converter pipelines.",
+    publishedAt: "2024-01-10T00:00:00Z",
+    thumbnail: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+    url: "https://www.youtube.com/watch?v=chatadk-ai-demo",
+    views: "2.8K views",
+    duration: "18:30",
+    category: "AI & Tools"
+  },
+  {
+    id: "csmap-learning-roadmap",
+    title: "CS Map - Master 5 Core CS Subjects & Interactive Quizzes",
+    description: "A comprehensive tour of CS Map covering Digital Logic, C Programming, Math, and CS Fundamentals with interactive knowledge checkpoints.",
+    publishedAt: "2023-11-05T00:00:00Z",
+    thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
+    url: "https://www.youtube.com/watch?v=csmap-learning-roadmap",
+    views: "4.2K views",
+    duration: "15:00",
+    category: "Education"
+  }
+];

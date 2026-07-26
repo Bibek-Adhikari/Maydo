@@ -43,3 +43,27 @@ export interface SemesterMilestone {
   description: string;
   skillsLearned: string[];
 }
+
+export interface YouTubeVideo {
+  id: string; // Video ID
+  title: string;
+  description: string;
+  publishedAt: string;
+  thumbnail: string;
+  url: string;
+  views?: string;
+  duration?: string;
+  category?: string;
+}
+
+export interface YouTubeChannelStats {
+  channelId: string;
+  title: string;
+  customUrl: string;
+  description: string;
+  subscriberCount: string;
+  viewCount: string;
+  videoCount: string;
+  avatarUrl: string;
+  bannerUrl?: string;
+}

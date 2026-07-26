@@ -47,6 +47,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenTerminal, theme, setTheme 
     { name: 'About', href: '#about' },
     { name: 'Tech Stack', href: '#skills' },
     { name: 'Projects', href: '#projects' },
+    { name: 'YouTube', href: '#youtube' },
     { name: 'GitHub Stats', href: '#github-stats' },
     { name: 'Contact', href: '#contact' },
   ];

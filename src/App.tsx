@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { TechStack } from './components/TechStack';
 import { Projects } from './components/Projects';
+import { YouTubeSection } from './components/YouTubeSection';
 import { GitHubStats } from './components/GitHubStats';
 import { DevQuotes } from './components/DevQuotes';
 import { Contact } from './components/Contact';
@@ -56,6 +57,8 @@ export default function App() {
 
           <Projects theme={theme} />
 
+          <YouTubeSection theme={theme} />
+
           <GitHubStats theme={theme} />
 
           <DevQuotes theme={theme} />
@@ -73,3 +76,4 @@ export default function App() {
     </div>
   );
 }
+
