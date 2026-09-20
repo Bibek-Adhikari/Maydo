@@ -1,299 +1,156 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { PROFILE, SOCIAL_LINKS } from '../data/portfolioData';
-import { Mail, Send, Copy, Check, MessageSquare, Globe, MapPin, Clock, ExternalLink } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import {
+  Mail, Send, Copy, Check, MapPin, Github, Linkedin,
+  Youtube, Clock3,
+} from 'lucide-react';
+import { Eyebrow, SectionHeader, cx, type Theme } from './ui';
+import { useDesign } from './designStore';
 
-interface ContactProps {
-  theme: 'dark' | 'light' | 'cyber';
-}
+export const Contact: React.FC<{ theme: Theme }> = ({ theme }) => {
+  const light = theme === 'light';
+  const { doc } = useDesign();
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [copied, setCopied] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
-export const Contact: React.FC<ContactProps> = ({ theme }) => {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+    } catch { /* clipboard unavailable */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    // Create mailto link
-    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError('Please fill in your name, email and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError('That email doesn’t look valid — double-check it?');
+      return;
+    }
+    setError('');
+    const url = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Portfolio inquiry from ${form.name.trim()}`)}&body=${encodeURIComponent(`Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`)}`;
+    window.location.href = url;
+    setSent(true);
   };
+
+  const inputCls = cx(
+    'w-full px-4 py-3 text-[13.5px] rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500/60 transition-colors',
+    light
+      ? 'bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400'
+      : 'bg-black/30 border-white/10 text-white placeholder:text-slate-500'
+  );
+  const labelCls = cx('block text-[12px] font-bold mb-1.5', light ? 'text-slate-700' : 'text-slate-300');
 
   return (
-    <section className="py-16 sm:py-24 relative" id="contact">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-500/10 border border-rose-500/30 text-rose-400 mb-3">
-            <Mail className="w-3.5 h-3.5 text-rose-400" />
-            <span>🌐 Connect With Me</span>
-          </div>
-          <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-            theme === 'light' ? 'text-slate-900' : 'text-white'
-          }`}>
-            Let's Build Something Great Together
-          </h2>
-          <p className={`mt-3 text-base ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-            Have a project idea, open-source opportunity, or question? Feel free to reach out directly or connect across social channels.
-          </p>
+    <section className="py-16 sm:py-20" id="contact">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="reveal">
+          <SectionHeader
+            theme={theme}
+            eyebrow={<Eyebrow tone="rose" theme={theme}>Contact</Eyebrow>}
+            title={doc.contact.title}
+            lede={doc.contact.lede}
+          />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Social Shields & Direct Email */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Direct Email Card */}
-            <div className={`p-6 rounded-2xl border ${
-              theme === 'light'
-                ? 'bg-white border-slate-200 shadow-sm'
-                : 'bg-slate-900/90 border-slate-800'
-            }`}>
-              <div className="flex items-center justify-between mb-3">
-                <span className={`text-xs font-mono font-bold uppercase tracking-wider ${
-                  theme === 'light' ? 'text-slate-600' : 'text-slate-400'
-                }`}>
-                  Direct Email Contact
-                </span>
-                <button
-                  onClick={handleCopyEmail}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1 transition-colors ${
-                    theme === 'light'
-                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                      : 'bg-slate-800 text-slate-300 hover:text-white'
-                  }`}
-                  title="Copy Email Address"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-600 font-semibold">Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-cyan-500" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className={`text-lg font-bold font-mono hover:underline break-all ${
-                  theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'
-                }`}
-              >
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-5 items-start">
+          {/* Info column */}
+          <div className="space-y-4">
+            <div className={cx('reveal rounded-2xl border p-6', light ? 'bg-white border-slate-200' : 'bg-white/[0.025] border-white/[0.08]')}>
+              <p className={cx('font-mono text-[11px] font-bold uppercase tracking-[0.14em]', light ? 'text-slate-500' : 'text-slate-500')}>Direct email</p>
+              <a href={`mailto:${PROFILE.email}`} className="mt-2 block font-mono font-bold text-[15px] text-cyan-500 hover:underline break-all">
                 {PROFILE.email}
               </a>
-
-              <div className={`mt-4 pt-4 border-t text-xs flex items-center gap-2 ${
-                theme === 'light' ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'
-              }`}>
-                <MapPin className="w-4 h-4 text-rose-500" />
-                <span>Based in Nepal 🇳🇵 (BCA Student)</span>
+              <div className="mt-4 flex gap-2">
+                <button onClick={copyEmail}
+                  className={cx('flex-1 px-3.5 py-2.5 rounded-xl text-[12.5px] font-bold border inline-flex items-center justify-center gap-1.5 transition-colors',
+                    light ? 'border-slate-200 text-slate-800 hover:bg-slate-100' : 'border-white/10 text-slate-200 hover:bg-white/[0.06]')}>
+                  {copied ? <><Check className="w-3.5 h-3.5 text-emerald-500" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy email</>}
+                </button>
+                <a href={`mailto:${PROFILE.email}`}
+                  className="flex-1 px-3.5 py-2.5 rounded-xl text-[12.5px] font-bold bg-gradient-to-r from-cyan-500 to-sky-600 text-white inline-flex items-center justify-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5" /> Compose
+                </a>
+              </div>
+              <div className={cx('mt-4 pt-4 border-t space-y-2 text-[12.5px] font-medium', light ? 'border-slate-100 text-slate-600' : 'border-white/[0.07] text-slate-400')}>
+                <p className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-rose-400" /> Nepal · open to remote worldwide</p>
+                <p className="flex items-center gap-2"><Clock3 className="w-3.5 h-3.5 text-cyan-400" /> Replies in 1–2 days (NPT timezone)</p>
               </div>
             </div>
 
-            {/* Connect Shields Grid */}
-            <div className={`p-6 rounded-2xl border ${
-              theme === 'light'
-                ? 'bg-white border-slate-200 shadow-sm'
-                : 'bg-slate-900/90 border-slate-800'
-            }`}>
-              <h3 className={`text-base font-bold mb-4 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                Social Profiles & Badges
-              </h3>
-
-              <div className="flex flex-wrap gap-2.5">
-                {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.platform}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:scale-105 transition-transform"
-                    title={`Connect on ${social.platform}`}
-                  >
-                    <img
-                      src={social.badgeUrl}
-                      alt={`${social.platform} Shield Badge`}
-                      className="h-8 rounded object-contain shadow-sm"
-                    />
+            <div className={cx('reveal rounded-2xl border p-6', light ? 'bg-white border-slate-200' : 'bg-white/[0.025] border-white/[0.08]')}>
+              <p className={cx('font-mono text-[11px] font-bold uppercase tracking-[0.14em] mb-3', light ? 'text-slate-500' : 'text-slate-500')}>Elsewhere</p>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  ['GitHub', 'https://github.com/Bibek-Adhikari', Github],
+                  ['LinkedIn', 'https://linkedin.com/in/bibek-adhikari-24149b2b3', Linkedin],
+                  ['YouTube', 'https://youtube.com/@web_crack', Youtube],
+                  ['Website', PROFILE.website, Send],
+                ].map(([label, href, Icon]: any) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer"
+                    className={cx('px-3.5 py-3 rounded-xl border text-[13px] font-bold inline-flex items-center gap-2 transition-colors',
+                      light ? 'border-slate-200 text-slate-800 hover:border-slate-400 hover:bg-slate-50' : 'border-white/10 text-slate-300 hover:border-white/25 hover:bg-white/[0.05] hover:text-white')}>
+                    <Icon className="w-4 h-4 text-cyan-500" /> {label}
                   </a>
                 ))}
               </div>
             </div>
-
-            {/* Official Portfolio Website Link */}
-            <div className={`p-6 rounded-2xl border ${
-              theme === 'light'
-                ? 'bg-slate-50 border-slate-200'
-                : 'bg-slate-950 border-slate-800'
-            }`}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>Official Portfolio Website</h4>
-                  <a
-                    href={PROFILE.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`text-xs font-mono font-medium hover:underline flex items-center gap-1 mt-1 ${
-                      theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'
-                    }`}
-                  >
-                    <span>{PROFILE.website}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-                <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-500">
-                  <Globe className="w-6 h-6" />
-                </div>
-              </div>
-            </div>
-
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <div className={`p-6 sm:p-8 rounded-2xl border ${
-              theme === 'light'
-                ? 'bg-white border-slate-200 shadow-sm'
-                : 'bg-slate-900/90 border-slate-800'
-            }`}>
-              
-              <div className="flex items-center gap-2 mb-6">
-                <MessageSquare className="w-5 h-5 text-cyan-500" />
-                <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                  Send a Direct Message
-                </h3>
+          {/* Form column */}
+          <div className={cx('reveal rounded-2xl border p-6 sm:p-8', light ? 'bg-white border-slate-200 shadow-sm' : 'bg-white/[0.025] border-white/[0.08]')}>
+            {sent ? (
+              <div className="text-center py-8">
+                <span className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 grid place-items-center mx-auto mb-4">
+                  <Check className="w-6 h-6 text-emerald-500" />
+                </span>
+                <h3 className={cx('font-display font-bold text-xl', light ? 'text-slate-950' : 'text-white')}>Draft ready in your mail app</h3>
+                <p className={cx('mt-2 text-[13.5px] max-w-sm mx-auto', light ? 'text-slate-600' : 'text-slate-400')}>
+                  Your message to <span className="font-mono font-bold text-cyan-500">{PROFILE.email}</span> is pre-filled — just hit send.
+                </p>
+                <button onClick={() => { setSent(false); setForm({ name: '', email: '', message: '' }); }}
+                  className="mt-5 px-4 py-2.5 rounded-xl text-[13px] font-bold border border-cyan-500/30 text-cyan-500 hover:bg-cyan-500/10">
+                  Write another
+                </button>
               </div>
-
-              {submitted ? (
-                <div className="p-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-center space-y-3">
-                  <Check className="w-8 h-8 text-emerald-500 mx-auto" />
-                  <h4 className="text-lg font-bold">Message Draft Opened!</h4>
-                  <p className={`text-xs ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
-                    Your default mail client has opened with the draft prepared for <strong>{PROFILE.email}</strong>. You can also send an email manually anytime!
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white"
-                  >
-                    Send Another Message
-                  </button>
+            ) : (
+              <form onSubmit={submit} noValidate>
+                <h3 className={cx('font-display font-bold text-lg mb-5', light ? 'text-slate-950' : 'text-white')}>Send a message</h3>
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label htmlFor="ct-name" className={labelCls}>Name *</label>
+                    <input id="ct-name" autoComplete="name" placeholder="Your name" value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} />
+                  </div>
+                  <div>
+                    <label htmlFor="ct-email" className={labelCls}>Email *</label>
+                    <input id="ct-email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputCls} />
+                  </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className={`block text-xs font-semibold mb-1 ${
-                        theme === 'light' ? 'text-slate-700' : 'text-slate-400'
-                      }`}>
-                        Your Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="John Doe"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
-                          theme === 'light'
-                            ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
-                            : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
-                        }`}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={`block text-xs font-semibold mb-1 ${
-                        theme === 'light' ? 'text-slate-700' : 'text-slate-400'
-                      }`}>
-                        Your Email *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="john@example.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
-                          theme === 'light'
-                            ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
-                            : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className={`block text-xs font-semibold mb-1 ${
-                      theme === 'light' ? 'text-slate-700' : 'text-slate-400'
-                    }`}>
-                      Subject
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Project Collaboration / Inquiries"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
-                        theme === 'light'
-                          ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
-                          : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={`block text-xs font-semibold mb-1 ${
-                      theme === 'light' ? 'text-slate-700' : 'text-slate-400'
-                    }`}>
-                      Message *
-                    </label>
-                    <textarea
-                      required
-                      rows={5}
-                      placeholder="Hi Bibek, I checked out your portfolio and would love to connect..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
-                        theme === 'light'
-                          ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
-                          : 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
-                      }`}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:brightness-110 transition-all shadow-md flex items-center justify-center gap-2"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>Send Message via Email</span>
-                  </button>
-                </form>
-              )}
-
-            </div>
+                <div className="mt-3.5">
+                  <label htmlFor="ct-msg" className={labelCls}>Message * <span className="font-mono font-medium text-slate-500">({form.message.length}/800)</span></label>
+                  <textarea id="ct-msg" rows={5} maxLength={800} placeholder="Hi Bibek — I saw ChatADK and…"
+                    value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={inputCls} />
+                </div>
+                {error && <p role="alert" className="mt-3 text-[12.5px] font-semibold text-rose-500">{error}</p>}
+                <button type="submit"
+                  className="mt-5 w-full py-3.5 rounded-xl text-sm font-bold text-[#06121f] accent-bg-grad hover:brightness-110 hover:shadow-lg transition-all inline-flex items-center justify-center gap-2">
+                  <Send className="w-4 h-4" /> Send via email
+                </button>
+                <p className={cx('mt-3 text-center font-mono text-[11px]', light ? 'text-slate-500' : 'text-slate-500')}>
+                  opens your mail client — nothing is stored on this site
+                </p>
+              </form>
+            )}
           </div>
-
         </div>
-
       </div>
     </section>
   );

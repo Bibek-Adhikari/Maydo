@@ -80,7 +80,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react",
     level: 90,
     color: "#61DAFB",
-    description: "Component architecture, hooks, state management, SPA design"
+    description: "Component architecture, hooks, state management, SPA design",
+    proof: "Ships all 5 apps"
   },
   {
     name: "React Native",
@@ -89,7 +90,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react",
     level: 82,
     color: "#00D8FF",
-    description: "Cross-platform mobile apps for iOS & Android"
+    description: "Cross-platform mobile apps for iOS & Android",
+    proof: "Responsive builds ship mobile-first"
   },
   {
     name: "TypeScript",
@@ -98,7 +100,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white",
     level: 85,
     color: "#3178C6",
-    description: "Strict typing, interface contracts, compile-time safety"
+    description: "Strict typing, interface contracts, compile-time safety",
+    proof: "Types this portfolio"
   },
   {
     name: "JavaScript (ES6+)",
@@ -107,7 +110,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black",
     level: 92,
     color: "#F7DF1E",
-    description: "Async/await, DOM manipulation, functional ESNext specs"
+    description: "Async/await, DOM manipulation, functional ESNext specs",
+    proof: "Daily driver since BCA sem 1"
   },
   {
     name: "TailwindCSS",
@@ -116,7 +120,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css",
     level: 95,
     color: "#38BDF8",
-    description: "Utility-first responsive layouts & custom design systems"
+    description: "Utility-first responsive layouts & custom design systems",
+    proof: "Styles every page here"
   },
   {
     name: "HTML5 & CSS3",
@@ -125,7 +130,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white",
     level: 95,
     color: "#E34F26",
-    description: "Semantic structures, flexbox, grid, custom animations"
+    description: "Semantic structures, flexbox, grid, custom animations",
+    proof: "Foundation of Binayak site"
   },
   {
     name: "Vite",
@@ -134,7 +140,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite",
     level: 88,
     color: "#646CFF",
-    description: "Ultra-fast bundling, HMR dev tooling, ESM integration"
+    description: "Ultra-fast bundling, HMR dev tooling, ESM integration",
+    proof: "Builds this site in 12s"
   },
   {
     name: "Three.js",
@@ -143,7 +150,18 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js",
     level: 70,
     color: "#000000",
-    description: "3D web graphics, WebGL rendering, mesh shaders"
+    description: "3D web graphics, WebGL rendering, mesh shaders",
+    proof: "Explores in side labs"
+  },
+  {
+    name: "GSAP",
+    category: "Motion",
+    icon: "Waves",
+    badgeUrl: "https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white",
+    level: 86,
+    color: "#88CE02",
+    description: "Scroll scenes, staggers, page transitions — motion with purpose",
+    proof: "Moves Discover Nepal"
   },
 
   // Backend & Database
@@ -154,7 +172,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black",
     level: 85,
     color: "#FFCA28",
-    description: "Firestore DB, Authentication, Cloud Storage, Hosting"
+    description: "Firestore DB, Authentication, Cloud Storage, Hosting",
+    proof: "Auth in study apps"
   },
   {
     name: "Supabase",
@@ -163,7 +182,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase",
     level: 80,
     color: "#3ECF8E",
-    description: "Open source Firebase alternative, PostgreSQL triggers, Auth"
+    description: "Open source Firebase alternative, PostgreSQL triggers, Auth",
+    proof: "Data layer in CSMap"
   },
   {
     name: "PostgreSQL",
@@ -192,7 +212,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Vercel-black?style=for-the-badge&logo=vercel",
     level: 90,
     color: "#000000",
-    description: "Edge network deployment, serverless functions, CI/CD"
+    description: "Edge network deployment, serverless functions, CI/CD",
+    proof: "Hosts all 5 live apps"
   },
   {
     name: "Netlify",
@@ -212,7 +233,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github",
     level: 92,
     color: "#F05032",
-    description: "Version control, PRs, code reviews, collaboration"
+    description: "Version control, PRs, code reviews, collaboration",
+    proof: "Every project versioned here"
   },
   {
     name: "GitHub Actions",
@@ -230,7 +252,8 @@ export const TECH_SKILLS: TechSkill[] = [
     badgeUrl: "https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma",
     level: 88,
     color: "#F24E1E",
-    description: "UI/UX wireframing, component design, responsive mockups"
+    description: "UI/UX wireframing, component design, responsive mockups",
+    proof: "Mocked before coded"
   },
   {
     name: "Windows Terminal",

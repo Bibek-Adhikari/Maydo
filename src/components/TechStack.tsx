@@ -1,182 +1,154 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { TECH_SKILLS } from '../data/portfolioData';
-import { Code2, Search, Sparkles, Copy, Check, Filter } from 'lucide-react';
+import type { TechSkill } from '../types';
+import { Search } from 'lucide-react';
+import { Eyebrow, SectionHeader, cx, type Theme } from './ui';
+import { ROLE_SKILLS, type HireRole } from './hireRole';
+import { skillIcon } from './skillIcons';
+import { useDesign } from './designStore';
 
-interface TechStackProps {
-  theme: 'dark' | 'light' | 'cyber';
+// Custom groups — past-portfolio voice, not generic buckets.
+const GROUPS: Array<{ id: string; title: string; hint: string; match: (s: TechSkill) => boolean }> = [
+  { id: 'build', title: 'Build', hint: 'interfaces', match: (s) => s.category === 'Frontend' },
+  { id: 'motion', title: 'Motion', hint: 'with purpose', match: (s) => s.category === 'Motion' || s.name === 'Three.js' },
+  { id: 'data', title: 'Data', hint: 'behind it', match: (s) => s.category === 'Backend & DB' },
+  { id: 'ship', title: 'Ship', hint: 'to the web', match: (s) => s.category === 'Deployment' || s.category === 'Tools' },
+];
+
+function SkillCard({ s, light }: { s: TechSkill; light: boolean }) {
+  const Icon = skillIcon(s.icon);
+  return (
+    <article
+      className={cx(
+        'rounded-2xl border p-5 card-lift',
+        light
+          ? 'bg-white border-slate-200 hover:shadow-[0_16px_40px_-16px_rgba(15,23,42,0.25)] hover:border-slate-300'
+          : 'bg-white/[0.025] border-white/[0.08] hover:border-white/[0.18]'
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <span
+          className="w-10 h-10 rounded-xl grid place-items-center shrink-0 border"
+          style={{ color: s.color, backgroundColor: `${s.color}14`, borderColor: `${s.color}30` }}
+        >
+          <Icon className="w-5 h-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className={cx('font-bold text-[15px] leading-tight truncate', light ? 'text-slate-950' : 'text-white')}>
+            {s.name}
+          </h3>
+          <p className="font-mono text-[11px] text-slate-500">{s.category}</p>
+        </div>
+        <span className="font-display font-bold text-[15px] shrink-0" style={{ color: s.color }}>
+          {s.level}
+        </span>
+      </div>
+
+      <div className={cx('mt-3.5 h-1 rounded-full overflow-hidden', light ? 'bg-slate-100' : 'bg-white/[0.07]')}>
+        <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${s.level}%`, backgroundColor: s.color }} />
+      </div>
+
+      <p className={cx('mt-3 text-[12.5px] leading-relaxed clamp-2', light ? 'text-slate-600' : 'text-slate-400')}>
+        {s.description}
+      </p>
+      {s.proof && (
+        <p className="mt-2 font-mono text-[11px] font-semibold text-emerald-500">↳ {s.proof}</p>
+      )}
+    </article>
+  );
 }
 
-export const TechStack: React.FC<TechStackProps> = ({ theme }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [copiedBadge, setCopiedBadge] = useState<string | null>(null);
+export const TechStack: React.FC<{ theme: Theme; hireRole: HireRole }> = ({ theme, hireRole }) => {
+  const light = theme === 'light';
+  const { doc } = useDesign();
+  const [q, setQ] = useState('');
 
-  const categories = ['All', 'Frontend', 'Backend & DB', 'Deployment', 'Tools'];
+  useEffect(() => {
+    setQ('');
+  }, [hireRole]);
 
-  const filteredSkills = TECH_SKILLS.filter((skill) => {
-    const matchesCategory = selectedCategory === 'All' || skill.category === selectedCategory;
-    const matchesSearch = skill.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          skill.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
-  const handleCopyBadge = (badgeUrl: string, skillName: string) => {
-    navigator.clipboard.writeText(badgeUrl);
-    setCopiedBadge(skillName);
-    setTimeout(() => setCopiedBadge(null), 2000);
-  };
+  const filtered = useMemo(() => {
+    const roleNames = ROLE_SKILLS[hireRole];
+    const needle = q.trim().toLowerCase();
+    return TECH_SKILLS.filter((s) => {
+      if (roleNames && !roleNames.includes(s.name)) return false;
+      if (!needle) return true;
+      return `${s.name} ${s.description}`.toLowerCase().includes(needle);
+    });
+  }, [q, hireRole]);
 
   return (
-    <section className="py-16 sm:py-24 relative" id="skills">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 mb-3">
-            <Code2 className="w-3.5 h-3.5 text-cyan-400" />
-            <span>💻 Tech Stack</span>
-          </div>
-          <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-            theme === 'light' ? 'text-slate-900' : 'text-white'
-          }`}>
-            Technologies & Tools I Work With
-          </h2>
-          <p className={`mt-3 text-base ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-            Explore the frameworks, libraries, cloud databases, and development tooling in my stack.
-          </p>
+    <section className="py-16 sm:py-20" id="skills">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="reveal">
+          <SectionHeader
+            theme={theme}
+            eyebrow={<Eyebrow tone="cyan" theme={theme}>Skills · custom-built</Eyebrow>}
+            title={doc.skills.title}
+            lede={doc.skills.lede}
+          />
         </div>
 
-        {/* Controls: Category Tabs & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
-          
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-xl text-xs font-medium transition-all ${
-                  selectedCategory === category
-                    ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20'
-                    : theme === 'light'
-                    ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Input */}
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search skills (e.g. React, Firebase)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full pl-10 pr-4 py-2 text-xs rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-colors ${
-                theme === 'light'
-                  ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
-                  : 'bg-slate-900 border-slate-800 text-white placeholder:text-slate-500'
-              }`}
-            />
-          </div>
-
+        <div className="reveal relative max-w-sm mb-8">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            type="search"
+            placeholder="Filter skills — try GSAP…"
+            aria-label="Filter skills"
+            className={cx(
+              'w-full pl-10 pr-4 py-2.5 text-[13px] rounded-xl border focus:outline-none focus:ring-2 focus:ring-cyan-500/60',
+              light
+                ? 'bg-white border-slate-200 text-slate-900 placeholder:text-slate-400'
+                : 'bg-white/[0.03] border-white/10 text-white placeholder:text-slate-500'
+            )}
+          />
         </div>
 
-        {/* Skills Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-        >
-          <AnimatePresence>
-            {filteredSkills.map((skill) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className={`group p-5 rounded-2xl border transition-all hover:scale-[1.02] ${
-                  theme === 'light'
-                    ? 'bg-white border-slate-200 shadow-sm hover:shadow-md'
-                    : theme === 'cyber'
-                    ? 'bg-slate-950/80 border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.1)]'
-                    : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
-                }`}
-              >
-                {/* Shield Badge Image */}
-                <div className="flex items-center justify-between mb-3">
-                  <img
-                    src={skill.badgeUrl}
-                    alt={`${skill.name} shield badge`}
-                    className="h-7 rounded object-contain max-w-[160px]"
-                  />
-                  <button
-                    onClick={() => handleCopyBadge(skill.badgeUrl, skill.name)}
-                    className={`p-1.5 rounded-lg transition-colors ${
-                      theme === 'light'
-                        ? 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
-                        : 'bg-slate-800/80 text-slate-400 hover:text-white'
-                    }`}
-                    title="Copy Shield Badge Markdown"
-                  >
-                    {copiedBadge === skill.name ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Skill Name & Category */}
-                <div className="mb-2">
-                  <h3 className={`text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                    {skill.name}
-                  </h3>
-                  <span className={`text-xs font-mono font-semibold ${theme === 'light' ? 'text-cyan-700' : 'text-cyan-400'}`}>
-                    {skill.category}
-                  </span>
-                </div>
-
-                {/* Description */}
-                <p className={`text-xs mb-4 leading-relaxed ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                  {skill.description}
-                </p>
-
-                {/* Proficiency Level Bar */}
-                <div>
-                  <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className={theme === 'light' ? 'text-slate-600 font-medium' : 'text-slate-400'}>
-                      Proficiency
+        {filtered.length === 0 ? (
+          <div className={cx('rounded-2xl border p-12 text-center', light ? 'bg-white border-slate-200' : 'bg-white/[0.02] border-white/10')}>
+            <p className={cx('font-semibold', light ? 'text-slate-800' : 'text-slate-300')}>No skills match “{q}”</p>
+            <button onClick={() => setQ('')} className="mt-2 text-[13px] font-bold text-cyan-500 hover:underline">
+              Clear search
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-10">
+            {GROUPS.map((g) => {
+              const items = filtered.filter((s) => g.match(s));
+              if (items.length === 0) return null;
+              return (
+                <div key={g.id}>
+                  <div className="reveal flex items-baseline gap-2.5 mb-4">
+                    <h3 className={cx('font-display font-bold text-xl', light ? 'text-slate-950' : 'text-white')}>
+                      {g.title}
+                    </h3>
+                    <span className={cx('font-mono text-[11.5px]', light ? 'text-slate-400' : 'text-slate-500')}>
+                      {g.hint} · {items.length}
                     </span>
-                    <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-semibold'}>{skill.level}%</span>
+                    <span className={cx('flex-1 h-px -translate-y-1', light ? 'bg-slate-200' : 'bg-white/10')} aria-hidden="true" />
                   </div>
-                  <div className={`w-full h-1.5 rounded-full overflow-hidden ${
-                    theme === 'light' ? 'bg-slate-200' : 'bg-slate-800'
-                  }`}>
-                    <div
-                      className="h-full rounded-full transition-all duration-700 ease-out bg-gradient-to-r from-cyan-400 to-indigo-500"
-                      style={{ width: `${skill.level}%` }}
-                    />
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {items.map((s) => (
+                      <div key={s.name} className="reveal">
+                        <SkillCard s={s} light={light} />
+                      </div>
+                    ))}
                   </div>
                 </div>
-
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filteredSkills.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-slate-400 text-sm">No skills found matching "{searchQuery}"</p>
+              );
+            })}
           </div>
         )}
 
+        <p className={cx('mt-8 font-mono text-[11.5px]', light ? 'text-slate-500' : 'text-slate-500')} aria-live="polite">
+          {hireRole !== 'all' ? (
+            <>for <span className="font-bold text-cyan-500 capitalize">{hireRole}</span> · {filtered.length} skills spotlighted</>
+          ) : (
+            <>{filtered.length} skills · each with shipping proof</>
+          )}
+        </p>
       </div>
     </section>
   );

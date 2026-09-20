@@ -14,12 +14,13 @@ export interface Project {
 
 export interface TechSkill {
   name: string;
-  category: 'Frontend' | 'Backend & DB' | 'Deployment' | 'Tools';
+  category: 'Frontend' | 'Backend & DB' | 'Deployment' | 'Tools' | 'Motion';
   icon: string;
   badgeUrl: string;
   level: number; // Percentage 0-100
   color: string;
   description: string;
+  proof?: string; // max 6 words: where it shipped, e.g. "Ships in ChatADK"
 }
 
 export interface SocialLink {

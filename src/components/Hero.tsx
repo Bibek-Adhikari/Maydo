@@ -1,259 +1,232 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { PROFILE, SOCIAL_LINKS } from '../data/portfolioData';
-import { Code2, Sparkles, Terminal, ArrowRight, ExternalLink, Mail, Github, Linkedin, Eye } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Terminal,
+  ChevronDown,
+} from 'lucide-react';
+import { cx, type Theme } from './ui';
+import { useDesign } from './designStore';
 
 interface HeroProps {
   onOpenTerminal: () => void;
-  theme: 'dark' | 'light' | 'cyber';
+  theme: Theme;
+}
+
+const PORTRAIT = 'https://github.com/Bibek-Adhikari/Gsap-Web/blob/main/public/me.png?raw=true';
+const PORTRAIT_FALLBACK = 'https://github.com/Bibek-Adhikari.png';
+
+function useTypewriter(phrases: string[]) {
+  const [text, setText] = useState('');
+  const [idx, setIdx] = useState(0);
+  const [del, setDel] = useState(false);
+
+  useEffect(() => {
+    const full = phrases[idx % phrases.length];
+    const speed = del ? 32 : 68;
+    const t = setTimeout(() => {
+      if (!del) {
+        const next = full.slice(0, text.length + 1);
+        setText(next);
+        if (next.length === full.length) setTimeout(() => setDel(true), 1600);
+      } else {
+        const next = full.slice(0, text.length - 1);
+        setText(next);
+        if (next.length === 0) {
+          setDel(false);
+          setIdx((v) => (v + 1) % phrases.length);
+        }
+      }
+    }, speed);
+    return () => clearTimeout(t);
+  }, [text, del, idx, phrases]);
+
+  return text;
+}
+
+function Portrait({ light }: { light: boolean }) {
+  const [src, setSrc] = useState(PORTRAIT);
+  return (
+    <div className="relative">
+      <div
+        className={cx(
+          'relative rounded-2xl border p-3 pb-4 rotate-[1.5deg] hover:rotate-0 transition-transform duration-500 shadow-2xl',
+          light ? 'bg-white border-slate-200' : 'bg-[#101828] border-white/10 shadow-black/60'
+        )}
+      >
+        {/* tape corners */}
+        <span className="absolute -top-2.5 left-8 w-16 h-6 rounded-sm bg-amber-200/70 -rotate-6 shadow-sm" aria-hidden="true" />
+        <span className="absolute -top-2.5 right-8 w-16 h-6 rounded-sm bg-amber-200/70 rotate-3 shadow-sm" aria-hidden="true" />
+        <img
+          src={src}
+          onError={() => {
+            if (src !== PORTRAIT_FALLBACK) setSrc(PORTRAIT_FALLBACK);
+          }}
+          alt="Bibek Adhikari"
+          className="rounded-xl w-full aspect-[4/5] object-cover object-top bg-slate-900"
+          loading="eager"
+        />
+        <div className="flex items-center justify-between px-1 pt-3">
+          <p className={cx('font-display font-bold text-[15px]', light ? 'text-slate-950' : 'text-white')}>
+            Bibek<span className="text-cyan-500">.</span>
+          </p>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-emerald-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> open to work
+          </span>
+        </div>
+        <p className={cx('px-1 mt-0.5 font-mono text-[11px]', light ? 'text-slate-500' : 'text-slate-500')}>
+          Kathmandu · “{PROFILE.motto}”
+        </p>
+      </div>
+
+      <div className={cx('absolute -right-2 sm:-right-4 -bottom-4 px-3 py-2 rounded-xl border text-[11px] font-mono font-semibold shadow-xl -rotate-2', light ? 'bg-white border-slate-200 text-slate-800' : 'bg-[#0d1526] border-white/10 text-slate-200')}>
+        5 apps live ↗
+      </div>
+    </div>
+  );
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme }) => {
-  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  // Typewriter effect
-  useEffect(() => {
-    const fullText = PROFILE.typingPhrases[currentPhraseIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(fullText.substring(0, displayText.length + 1));
-        if (displayText.length === fullText.length) {
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        setDisplayText(fullText.substring(0, displayText.length - 1));
-        if (displayText.length === 0) {
-          setIsDeleting(false);
-          setCurrentPhraseIndex((prev) => (prev + 1) % PROFILE.typingPhrases.length);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, currentPhraseIndex]);
+  const light = theme === 'light';
+  const typed = useTypewriter(PROFILE.typingPhrases);
+  const { doc } = useDesign();
 
   return (
-    <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden" id="hero">
-      
-      {/* Background Waving Gradient Art Simulation */}
-      <div className="absolute top-0 left-0 right-0 h-64 sm:h-80 pointer-events-none opacity-90 overflow-hidden z-0">
-        <svg
-          viewBox="0 0 1200 220"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-        >
-          <defs>
-            <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6C63FF" />
-              <stop offset="50%" stopColor="#00D4FF" />
-              <stop offset="100%" stopColor="#7928CA" />
-            </linearGradient>
-            <linearGradient id="waveGradient2" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(108, 99, 255, 0.3)" />
-              <stop offset="100%" stopColor="rgba(0, 212, 255, 0.1)" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,0 L1200,0 L1200,140 Q900,200 600,150 Q300,100 0,160 Z"
-            fill="url(#waveGradient)"
-            className="opacity-80"
-          />
-          <path
-            d="M0,0 L1200,0 L1200,160 Q800,90 400,180 Q100,120 0,190 Z"
-            fill="url(#waveGradient2)"
-          />
-        </svg>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8">
-          
-          {/* Main Hero Text Content */}
+    <section className="relative pt-[108px] sm:pt-[132px] pb-10 sm:pb-14" id="hero">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
+          {/* Copy — past-portfolio voice */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6"
           >
-            {/* Status Pill Badge */}
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border backdrop-blur-md shadow-sm ${
-              theme === 'light'
-                ? 'bg-indigo-50 border-indigo-200 text-indigo-900'
-                : 'bg-white/10 border-white/20 text-white'
-            }`}>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span>Available for Freelance & Collaborative Projects</span>
-            </div>
+            <p className={cx('font-mono text-[12.5px] font-semibold tracking-wide', light ? 'text-slate-500' : 'text-cyan-300/90')}>
+              <span className={light ? 'text-slate-400' : 'text-slate-500'}>//</span> hello world
+            </p>
+            <h1
+              className={cx(
+                'font-display font-bold tracking-[-0.03em] leading-[1.02] text-[2.6rem] sm:text-6xl mt-2 text-balance',
+                light ? 'text-slate-950' : 'text-white'
+              )}
+            >
+              {doc.hero.name}
+              <span className="block mt-2 accent-text-grad text-[1.65rem] sm:text-[2rem] leading-tight font-semibold">
+                <span className="sr-only">Role: </span>
+                {typed}
+                <span className="type-caret" aria-hidden="true" />
+              </span>
+            </h1>
 
-            {/* Greeting Title */}
-            <div>
-              <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight ${
-                theme === 'light' ? 'text-slate-900' : 'text-white drop-shadow-md'
-              }`}>
-                Hi 👋, I'm <span className={
-                  theme === 'light'
-                    ? 'bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 font-black'
-                    : 'bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-200'
-                }>{PROFILE.name}</span>
-              </h1>
-              
-              {/* Animated Typewriter Title */}
-              <div className="mt-4 h-12 flex items-center">
-                <span className={`text-xl sm:text-2xl font-mono font-semibold tracking-wide ${
-                  theme === 'light'
-                    ? 'text-indigo-600'
-                    : theme === 'cyber'
-                    ? 'text-cyan-400'
-                    : 'text-indigo-300'
-                }`}>
-                  {displayText}
-                  <span className="animate-pulse border-r-2 border-cyan-400 ml-1">&nbsp;</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Subtitle / Bio summary */}
-            <p className={`text-base sm:text-lg max-w-2xl leading-relaxed ${
-              theme === 'light' ? 'text-slate-700' : 'text-slate-300'
-            }`}>
-              🎓 <strong className={theme === 'light' ? 'text-slate-900 font-bold' : 'text-white font-semibold'}>BCA 2nd Semester Student</strong> from Nepal 🇳🇵 passionate about building modern, responsive web applications with <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-medium'}>React</span>, <span className={theme === 'light' ? 'text-cyan-700 font-bold' : 'text-cyan-400 font-medium'}>React Native</span>, and full-stack cloud tooling.
+            <p className={cx('mt-5 text-[15px] sm:text-base leading-relaxed max-w-xl text-pretty', light ? 'text-slate-600' : 'text-slate-400')}>
+              {doc.hero.sub}
             </p>
 
-            {/* Profile Visitor Badge & Quick Socials */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="https://komarev.com/ghpvc/?username=Bibek-Adhikari"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block hover:scale-105 transition-transform"
-                title="Profile Visitor Counter"
-              >
-                <img
-                  src="https://komarev.com/ghpvc/?username=Bibek-Adhikari&style=for-the-badge&color=blueviolet"
-                  alt="Profile Views Counter"
-                  className="h-7 sm:h-8 rounded shadow-sm"
-                />
-              </a>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href="https://github.com/Bibek-Adhikari"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-2 rounded-lg border transition-colors ${
-                    theme === 'light'
-                      ? 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300'
-                      : 'bg-slate-800/80 hover:bg-slate-700 text-white border-slate-700'
-                  }`}
-                  title="GitHub Profile"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/bibek-adhikari-24149b2b3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white transition-colors"
-                  title="LinkedIn Profile"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a
-                  href="mailto:bibekadhikari0763@gmail.com"
-                  className="p-2 rounded-lg bg-red-600/80 hover:bg-red-600 text-white transition-colors"
-                  title="Email Me"
-                >
-                  <Mail className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:brightness-110 transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2"
-                id="hero-view-projects-btn"
+                className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-[#06121f] accent-bg-grad hover:brightness-110 hover:shadow-lg transition-all"
               >
-                <span>Explore Projects</span>
-                <ArrowRight className="w-4 h-4" />
+                {doc.hero.ctaWork}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
-
+              <a
+                href="#contact"
+                className={cx(
+                  'inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border transition-all',
+                  light
+                    ? 'bg-white border-slate-200 text-slate-900 hover:border-slate-300 hover:shadow-md'
+                    : 'bg-white/[0.04] border-white/10 text-white hover:border-white/25 hover:bg-white/[0.07]'
+                )}
+              >
+                {doc.hero.ctaContact}
+                <ArrowUpRight className="w-4 h-4 text-cyan-400" />
+              </a>
               <button
                 onClick={onOpenTerminal}
-                className="px-5 py-3 rounded-xl text-sm font-mono font-medium text-emerald-400 bg-slate-900 border border-slate-700/80 hover:border-emerald-500/50 hover:bg-slate-800 transition-all flex items-center gap-2 shadow-md"
-                id="hero-cli-resume-btn"
+                className={cx(
+                  'inline-flex items-center gap-2 px-4 py-3 rounded-xl text-[13px] font-mono font-semibold border transition-all',
+                  light
+                    ? 'bg-slate-950 text-emerald-300 border-slate-950 hover:bg-slate-900'
+                    : 'bg-black/40 text-emerald-300 border-white/10 hover:border-emerald-400/40'
+                )}
               >
-                <Terminal className="w-4 h-4 text-emerald-400" />
-                <span>$ resume --cli</span>
+                <Terminal className="w-4 h-4" />
+                $ resume --cli
               </button>
-
-              <a
-                href="https://bibekadhikari.tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`px-4 py-3 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 border ${
-                  theme === 'light'
-                    ? 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
-                    : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`}
-              >
-                <span>bibekadhikari.tech</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
             </div>
 
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex items-center gap-2">
+                {[
+                  { href: 'https://github.com/Bibek-Adhikari', label: 'GitHub', Icon: Github },
+                  { href: 'https://linkedin.com/in/bibek-adhikari-24149b2b3', label: 'LinkedIn', Icon: Linkedin },
+                  { href: 'mailto:bibekadhikari0763@gmail.com', label: 'Email', Icon: Mail },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('mailto') ? undefined : '_blank'}
+                    rel="noreferrer"
+                    aria-label={label}
+                    className={cx(
+                      'w-9 h-9 grid place-items-center rounded-lg border transition-colors',
+                      light
+                        ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-950 hover:border-slate-300'
+                        : 'bg-white/[0.03] border-white/10 text-slate-300 hover:text-white hover:border-white/25'
+                    )}
+                  >
+                    <Icon className="w-[17px] h-[17px]" />
+                  </a>
+                ))}
+              </div>
+              <p className={cx('flex items-center gap-1.5 text-[12.5px] font-medium', light ? 'text-slate-500' : 'text-slate-500')}>
+                <MapPin className="w-3.5 h-3.5 text-rose-400" />
+                {doc.hero.location}
+              </p>
+            </div>
+
+            {/* Proof stats */}
+            <dl className={cx('mt-8 grid grid-cols-3 max-w-md divide-x rounded-2xl border overflow-hidden', light ? 'bg-white border-slate-200 divide-slate-200' : 'bg-white/[0.02] border-white/10 divide-white/10')}>
+              {[
+                ['5', 'live apps'],
+                ['8', 'semesters of notes'],
+                ['1', 'client shipped'],
+              ].map(([v, l]) => (
+                <div key={l} className="px-4 py-3.5 text-center sm:text-left sm:px-5">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className={cx('font-display font-bold text-lg leading-none', light ? 'text-slate-950' : 'text-white')}>{v}</dd>
+                  <dd className={cx('mt-1 text-[11.5px] font-medium', light ? 'text-slate-500' : 'text-slate-500')}>{l}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
-          {/* Right Side Visual Giphy / Animated Card */}
+          {/* Portrait — the human signal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.12 }}
+            className="max-w-[340px] w-full mx-auto lg:mx-0 lg:justify-self-end"
           >
-            <div className={`relative p-3 rounded-2xl border backdrop-blur-xl transition-all ${
-              theme === 'cyber'
-                ? 'bg-slate-950/80 border-cyan-500/30 shadow-[0_0_25px_rgba(6,182,212,0.2)]'
-                : 'bg-slate-900/80 border-slate-800 shadow-2xl'
-            }`}>
-              
-              {/* Window Header Dots */}
-              <div className="flex items-center justify-between pb-3 px-2 border-b border-slate-800">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-                </div>
-                <div className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                  <Code2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Bibek-Adhikari.tsx</span>
-                </div>
-              </div>
-
-              {/* Animated GIF / Avatar Frame */}
-              <div className="p-3">
-                <img
-                  src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif"
-                  alt="Bibek Adhikari Developer Animation"
-                  className="rounded-xl w-full max-w-[340px] sm:max-w-[380px] object-cover border border-slate-800 shadow-inner"
-                />
-              </div>
-
-              {/* Motto Banner */}
-              <div className="p-3 bg-slate-950/90 rounded-xl border border-slate-800/80 mt-1 text-center">
-                <p className="text-xs font-mono text-cyan-300 tracking-wider">
-                  "{PROFILE.motto}"
-                </p>
-              </div>
-
-            </div>
+            <Portrait light={light} />
           </motion.div>
+        </div>
 
+        <div className="mt-10 flex justify-center">
+          <a
+            href="#projects"
+            className={cx('inline-flex flex-col items-center gap-1 font-mono text-[11px] font-semibold tracking-widest uppercase', light ? 'text-slate-400 hover:text-slate-700' : 'text-slate-500 hover:text-slate-300')}
+          >
+            Scroll down
+            <ChevronDown className="w-4 h-4 animate-bounce text-cyan-500" />
+          </a>
         </div>
       </div>
     </section>

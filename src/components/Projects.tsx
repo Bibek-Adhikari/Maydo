@@ -1,336 +1,326 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
-import { Project } from '../types';
-import { Rocket, ExternalLink, Github, Sparkles, X, Check, Eye } from 'lucide-react';
+import type { Project } from '../types';
+import {
+  ArrowUpRight, Github, X, Check, Star, FolderGit2, Play, ExternalLink,
+} from 'lucide-react';
+import { Eyebrow, SectionHeader, cx, type Theme } from './ui';
+import { PROJECT_METRICS, ROLE_PROJECTS, type HireRole } from './hireRole';
+import { useDesign } from './designStore';
 
-interface ProjectsProps {
-  theme: 'dark' | 'light' | 'cyber';
+const FALLBACK_GRADIENTS = [
+  'from-cyan-500/30 via-sky-500/10 to-violet-500/20',
+  'from-emerald-500/25 via-teal-500/10 to-cyan-500/20',
+  'from-violet-500/30 via-fuchsia-500/10 to-cyan-500/15',
+  'from-amber-500/25 via-orange-500/10 to-rose-500/20',
+  'from-sky-500/30 via-indigo-500/15 to-violet-500/20',
+];
+
+function ProjectImage({ p, i, eager }: { p: Project; i: number; eager?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className={`w-full h-full bg-gradient-to-br ${FALLBACK_GRADIENTS[i % FALLBACK_GRADIENTS.length]} grid place-items-center`}>
+        <span className="font-display font-bold text-4xl text-white/80">{p.title.charAt(0)}</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={p.image}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      onError={() => setFailed(true)}
+      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+    />
+  );
 }
 
-export const Projects: React.FC<ProjectsProps> = ({ theme }) => {
-  const [activeTab, setActiveTab] = useState<string>('All');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+/** Click-to-load live embed — keeps initial page light, 1 click = real app. */
+function TryLive({ url, title, light }: { url: string; title: string; light: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  if (!loaded) {
+    return (
+      <button
+        onClick={() => setLoaded(true)}
+        className={cx(
+          'w-full rounded-xl border overflow-hidden group/try text-left transition-colors',
+          light ? 'border-slate-200 hover:border-cyan-400' : 'border-white/10 hover:border-cyan-400/40 bg-black/40'
+        )}
+      >
+        <span className="flex items-center gap-3 p-4">
+          <span className="w-11 h-11 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white grid place-items-center shrink-0 group-hover/try:scale-105 transition-transform">
+            <Play className="w-5 h-5 ml-0.5 fill-current" />
+          </span>
+          <span>
+            <span className={cx('block text-[13.5px] font-bold', light ? 'text-slate-950' : 'text-white')}>
+              Try {title} live — no signup
+            </span>
+            <span className={cx('block font-mono text-[11px] mt-0.5', light ? 'text-slate-500' : 'text-slate-500')}>
+              loads the real app here · 1 click
+            </span>
+          </span>
+        </span>
+      </button>
+    );
+  }
+  return (
+    <div className={cx('rounded-xl border overflow-hidden', light ? 'border-slate-200' : 'border-white/10')}>
+      <div className="relative aspect-[16/10] bg-slate-950">
+        <iframe
+          src={url}
+          title={`${title} live app`}
+          loading="lazy"
+          allowFullScreen
+          className="absolute inset-0 w-full h-full border-0 bg-white"
+        />
+      </div>
+      <div className={cx('flex items-center justify-between px-3.5 py-2.5 text-[11.5px] font-mono', light ? 'bg-slate-50 text-slate-600' : 'bg-black/50 text-slate-400')}>
+        <span className="truncate">{url.replace('https://', '')}</span>
+        <a href={url} target="_blank" rel="noreferrer" className="font-bold text-cyan-500 hover:underline inline-flex items-center gap-1 shrink-0 ml-2">
+          Open tab <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+    </div>
+  );
+}
 
-  const categories = ['All', ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
+export const Projects: React.FC<{ theme: Theme; hireRole: HireRole }> = ({ theme, hireRole }) => {
+  const light = theme === 'light';
+  const { doc } = useDesign();
+  const [tab, setTab] = useState('All');
+  const [selected, setSelected] = useState<Project | null>(null);
 
-  const filteredProjects = PROJECTS.filter((p) => {
-    if (activeTab === 'All') return true;
-    return p.category === activeTab;
-  });
+  // Reset embed when switching projects
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
+
+  const cats = useMemo(() => ['All', ...Array.from(new Set(PROJECTS.map((p) => p.category)))], []);
+
+  const list = useMemo(() => {
+    let base = PROJECTS;
+    const roleIds = ROLE_PROJECTS[hireRole];
+    if (roleIds) base = base.filter((p) => roleIds.includes(p.id));
+    if (tab !== 'All') base = base.filter((p) => p.category === tab);
+    return base;
+  }, [tab, hireRole]);
 
   return (
-    <section className="py-16 sm:py-24 relative" id="projects">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-3">
-            <Rocket className="w-3.5 h-3.5 text-emerald-400" />
-            <span>🚀 Featured Projects</span>
-          </div>
-          <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-            theme === 'light' ? 'text-slate-900' : 'text-white'
-          }`}>
-            Selected Work & Experiments
-          </h2>
-          <p className={`mt-3 text-base ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-            Explore real-world web apps, cross-platform mobile prototypes, and educational tooling built by Bibek Adhikari.
-          </p>
+    <section className="py-16 sm:py-20" id="projects">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="reveal">
+          <SectionHeader
+            theme={theme}
+            eyebrow={<Eyebrow tone="emerald" theme={theme}>Work · try it live</Eyebrow>}
+            title={doc.work.title}
+            lede={doc.work.lede}
+          />
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
+        <div className="reveal flex flex-wrap justify-center gap-1.5 mb-3 p-1 rounded-2xl border w-fit mx-auto"
+          style={{ borderColor: light ? '#e2e8f0' : 'rgba(255,255,255,0.08)', background: light ? '#fff' : 'rgba(255,255,255,0.02)' }}>
+          {cats.map((c) => (
             <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === cat
-                  ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-md shadow-emerald-500/20'
-                  : theme === 'light'
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
-              }`}
+              key={c}
+              onClick={() => setTab(c)}
+              aria-pressed={tab === c}
+              className={cx(
+                'px-3.5 py-2 rounded-xl text-[12.5px] font-bold transition-all',
+                tab === c
+                  ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-md'
+                  : light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-white/[0.06] hover:text-white'
+              )}
             >
-              {cat}
+              {c}
             </button>
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className={`group flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 ${
-                theme === 'light'
-                  ? 'bg-white border-slate-200 shadow-sm hover:shadow-xl'
-                  : theme === 'cyber'
-                  ? 'bg-slate-950/80 border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]'
-                  : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 shadow-lg'
-              }`}
+        <p className={cx('text-center font-mono text-[11.5px] mb-8', light ? 'text-slate-500' : 'text-slate-500')} aria-live="polite">
+          {hireRole !== 'all' ? (
+            <>filtered for <span className="font-bold text-cyan-500 capitalize">{hireRole}</span> · showing {list.length}</>
+          ) : (
+            <>showing {list.length} of {PROJECTS.length} · all live</>
+          )}
+        </p>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {list.map((p, i) => (
+            <article
+              key={p.id}
+              className={cx(
+                'reveal group rounded-2xl border overflow-hidden flex flex-col card-lift',
+                light
+                  ? 'bg-white border-slate-200 hover:shadow-[0_24px_60px_-20px_rgba(15,23,42,0.3)] hover:border-slate-300'
+                  : 'bg-white/[0.025] border-white/[0.08] hover:border-white/[0.18] hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]'
+              )}
             >
-              {/* Project Card Image & Hover Overlay */}
-              <div className="relative h-48 overflow-hidden bg-slate-950">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80" />
-                
-                {/* Badge Category */}
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-900/80 backdrop-blur-md text-cyan-300 border border-cyan-500/30">
-                  {project.category}
-                </span>
-
-                {project.demoUrl && (
-                  <span className="absolute bottom-3 left-3 right-3 px-3 py-1 rounded-lg text-[11px] font-mono text-slate-300 bg-slate-950/85 backdrop-blur-md border border-slate-800 flex items-center justify-between truncate">
-                    <span className="truncate">{project.demoUrl.replace('https://', '')}</span>
-                    <ExternalLink className="w-3 h-3 text-emerald-400 shrink-0 ml-1" />
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                <ProjectImage p={p} i={i} eager={i < 2} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <div className="absolute top-3 left-3 flex gap-1.5">
+                  <span className="px-2.5 py-1 rounded-full text-[10.5px] font-mono font-bold bg-black/60 backdrop-blur-md text-cyan-300 border border-white/15">
+                    {p.category}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-emerald-400 text-emerald-950 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-900 animate-pulse" /> Live
+                  </span>
+                </div>
+                {p.featured && (
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-amber-400 text-amber-950 flex items-center gap-1">
+                    <Star className="w-3 h-3 fill-current" /> Top
                   </span>
                 )}
-
-                {project.featured && !project.demoUrl && (
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" /> Featured
-                  </span>
-                )}
+                <div className="absolute bottom-3 left-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+                  <button onClick={() => setSelected(p)}
+                    className="flex-1 px-3 py-2 rounded-lg bg-white text-slate-950 text-[12px] font-bold hover:bg-cyan-200 transition-colors">
+                    Try live ▶
+                  </button>
+                  {p.demoUrl && (
+                    <a href={p.demoUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                      className="px-3 py-2 rounded-lg bg-black/60 backdrop-blur-md text-white text-[12px] font-bold border border-white/20 hover:bg-black/80 transition-colors">
+                      Open ↗
+                    </a>
+                  )}
+                </div>
               </div>
 
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className={`text-xl font-bold mb-2 group-hover:text-cyan-400 transition-colors ${
-                  theme === 'light' ? 'text-slate-900' : 'text-white'
-                }`}>
-                  {project.title}
-                </h3>
-
-                <p className={`text-sm mb-4 line-clamp-2 flex-1 ${
-                  theme === 'light' ? 'text-slate-600' : 'text-slate-300'
-                }`}>
-                  {project.description}
+              <div className="p-5 flex flex-col flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className={cx('font-display font-bold text-[17px] leading-snug group-hover:text-cyan-400 transition-colors', light ? 'text-slate-950' : 'text-white')}>
+                    {p.title}
+                  </h3>
+                  <span className={cx('font-display font-bold text-[15px] tabular-nums shrink-0', light ? 'text-slate-300' : 'text-slate-600')} aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <p className={cx('mt-1 text-[13px] font-medium', light ? 'text-slate-600' : 'text-slate-300')}>{p.description}</p>
+                <p className="mt-1.5 font-mono text-[11px] font-bold text-emerald-500">
+                  {PROJECT_METRICS[p.id] || 'Live in production'}
                 </p>
+                <div className={cx('mt-4 pt-4 border-t flex items-center justify-between', light ? 'border-slate-100' : 'border-white/[0.07]')}>
+                  <button onClick={() => setSelected(p)} className={cx('text-[12.5px] font-bold hover:underline underline-offset-4', light ? 'text-slate-700' : 'text-slate-300')}>
+                    Try + details →
+                  </button>
+                  <div className="flex gap-1.5">
+                    {p.githubUrl && (
+                      <a href={p.githubUrl} target="_blank" rel="noreferrer" aria-label={`${p.title} source code`}
+                        className={cx('w-8 h-8 grid place-items-center rounded-lg border transition-colors', light ? 'border-slate-200 text-slate-600 hover:bg-slate-900 hover:text-white hover:border-slate-900' : 'border-white/10 text-slate-400 hover:text-white hover:border-white/25')}>
+                        <Github className="w-4 h-4" />
+                      </a>
+                    )}
+                    {p.demoUrl && (
+                      <a href={p.demoUrl} target="_blank" rel="noreferrer" aria-label={`${p.title} live site`}
+                        className="w-8 h-8 grid place-items-center rounded-lg bg-cyan-500/15 border border-cyan-500/25 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
 
-                {/* Key Highlights */}
-                <ul className="space-y-1.5 mb-5 text-xs">
-                  {project.highlights.slice(0, 2).map((h, i) => (
-                    <li key={i} className={`flex items-start gap-1.5 ${
-                      theme === 'light' ? 'text-slate-700 font-medium' : 'text-slate-400'
-                    }`}>
-                      <Check className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
-                      <span>{h}</span>
+        {list.length === 0 && (
+          <div className={cx('rounded-2xl border p-10 text-center text-sm', light ? 'bg-white border-slate-200' : 'bg-white/[0.02] border-white/10')}>
+            Nothing in this combo. <button className="font-bold text-cyan-500 hover:underline" onClick={() => setTab('All')}>Show all</button>
+          </div>
+        )}
+
+        <div className="reveal mt-8 text-center">
+          <a
+            href="https://github.com/Bibek-Adhikari?tab=repositories"
+            target="_blank" rel="noreferrer"
+            className={cx('inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border transition-all',
+              light ? 'bg-white border-slate-200 text-slate-900 hover:border-slate-400' : 'bg-white/[0.03] border-white/10 text-white hover:border-white/25')}
+          >
+            <FolderGit2 className="w-4 h-4 text-cyan-400" />
+            All code on GitHub
+          </a>
+        </div>
+
+        {/* Living case modal: problem (1 line) → try (real app) → code */}
+        {selected && (
+          <div
+            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/70 backdrop-blur-sm"
+            onClick={() => setSelected(null)}
+            role="dialog" aria-modal="true" aria-label={`${selected.title} live demo`}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={cx('w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border shadow-2xl',
+                light ? 'bg-white border-slate-200' : 'bg-[#0b1220] border-white/10')}
+            >
+              <div className="p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[11px] font-bold text-cyan-500">{selected.category} · ● Live</p>
+                    <h3 className={cx('font-display font-bold text-2xl mt-1', light ? 'text-slate-950' : 'text-white')}>{selected.title}</h3>
+                    <p className={cx('mt-1 text-[13.5px]', light ? 'text-slate-600' : 'text-slate-400')}>
+                      <span className="font-bold">Problem:</span> {selected.description}
+                    </p>
+                    <p className="mt-1 font-mono text-[11.5px] font-bold text-emerald-500">
+                      {PROJECT_METRICS[selected.id]}
+                    </p>
+                  </div>
+                  <button onClick={() => setSelected(null)} aria-label="Close demo"
+                    className="w-9 h-9 grid place-items-center rounded-full border shrink-0 border-white/15 bg-black/40 text-white hover:bg-black/80">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="mt-5">
+                  {selected.demoUrl ? (
+                    <TryLive url={selected.demoUrl} title={selected.title} light={light} />
+                  ) : (
+                    <p className={cx('text-sm', light ? 'text-slate-600' : 'text-slate-400')}>Live link coming soon — code below.</p>
+                  )}
+                </div>
+
+                <ul className="mt-5 space-y-1.5">
+                  {selected.highlights.slice(0, 3).map((h) => (
+                    <li key={h} className={cx('flex gap-2 text-[13px]', light ? 'text-slate-700' : 'text-slate-300')}>
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> {h}
                     </li>
                   ))}
                 </ul>
 
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${
-                        theme === 'light'
-                          ? 'bg-slate-100 text-slate-800 border-slate-200 font-medium'
-                          : 'bg-slate-800 text-slate-300 border-slate-700/60'
-                      }`}
-                    >
-                      {tag}
-                    </span>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {selected.tags.map((t) => (
+                    <span key={t} className={cx('font-mono text-[11px] px-2.5 py-1 rounded-lg border', light ? 'bg-slate-50 border-slate-200 text-slate-700' : 'bg-white/[0.04] border-white/10 text-slate-300')}>{t}</span>
                   ))}
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className={`pt-4 border-t flex items-center justify-between gap-2 ${
-                  theme === 'light' ? 'border-slate-100' : 'border-slate-800/80'
-                }`}>
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className={`text-xs font-semibold flex items-center gap-1 transition-colors ${
-                      theme === 'light' ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>Details</span>
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`p-2 rounded-lg transition-colors ${
-                          theme === 'light'
-                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white'
-                        }`}
-                        title="View GitHub Repository"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
-                          theme === 'light'
-                            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
-                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border-emerald-500/30'
-                        }`}
-                        title={`Visit Live App: ${project.demoUrl}`}
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Live Site</span>
-                      </a>
-                    )}
-                  </div>
+                <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+                  {selected.demoUrl && (
+                    <a href={selected.demoUrl} target="_blank" rel="noreferrer"
+                      className="flex-1 px-4 py-3 rounded-xl text-sm font-bold text-center text-[#06121f] accent-bg-grad hover:brightness-110">
+                      Open full app ↗
+                    </a>
+                  )}
+                  {selected.githubUrl && (
+                    <a href={selected.githubUrl} target="_blank" rel="noreferrer"
+                      className={cx('flex-1 px-4 py-3 rounded-xl text-sm font-bold text-center border flex items-center justify-center gap-2',
+                        light ? 'border-slate-200 text-slate-900 hover:bg-slate-900 hover:text-white' : 'border-white/15 text-white hover:bg-white/10')}>
+                      <Github className="w-4 h-4" /> Code
+                    </a>
+                  )}
                 </div>
-
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Project Details Modal */}
-        <AnimatePresence>
-          {selectedProject && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className={`relative w-full max-w-2xl border rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col ${
-                  theme === 'light'
-                    ? 'bg-white border-slate-200 text-slate-900'
-                    : 'bg-slate-900 border-slate-800 text-white'
-                }`}
-              >
-                {/* Header Image */}
-                <div className="relative h-56 bg-slate-950">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <button
-                    onClick={() => setSelectedProject(null)}
-                    className="absolute top-4 right-4 p-2 rounded-full bg-slate-950/80 text-white hover:bg-slate-800 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Modal Body */}
-                <div className="p-6 overflow-y-auto space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 border border-cyan-500/30 font-semibold">
-                      {selectedProject.category}
-                    </span>
-                    {selectedProject.demoUrl && (
-                      <a
-                        href={selectedProject.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-mono text-cyan-600 hover:underline flex items-center gap-1 font-medium"
-                      >
-                        <span>{selectedProject.demoUrl}</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-
-                  <h3 className={`text-2xl font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                    {selectedProject.title}
-                  </h3>
-
-                  <p className={`text-sm leading-relaxed ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
-                    {selectedProject.fullDescription}
-                  </p>
-
-                  <div>
-                    <h4 className={`text-xs font-bold uppercase tracking-wider mb-2 ${
-                      theme === 'light' ? 'text-slate-600' : 'text-slate-400'
-                    }`}>
-                      Key Capabilities & Highlights
-                    </h4>
-                    <ul className={`space-y-2 text-xs ${theme === 'light' ? 'text-slate-800' : 'text-slate-300'}`}>
-                      {selectedProject.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className={`text-xs font-bold uppercase tracking-wider mb-2 ${
-                      theme === 'light' ? 'text-slate-600' : 'text-slate-400'
-                    }`}>
-                      Technologies Used
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.tags.map((t) => (
-                        <span
-                          key={t}
-                          className={`px-3 py-1 rounded-lg text-xs font-mono border ${
-                            theme === 'light'
-                              ? 'bg-slate-100 text-slate-800 border-slate-200 font-medium'
-                              : 'bg-slate-800 text-slate-200 border-slate-700'
-                          }`}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Modal Footer Actions */}
-                <div className={`p-4 border-t flex items-center justify-end gap-3 ${
-                  theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
-                }`}>
-                  {selectedProject.githubUrl && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-                        theme === 'light'
-                          ? 'bg-slate-200 hover:bg-slate-300 text-slate-900'
-                          : 'bg-slate-800 hover:bg-slate-700 text-white'
-                      }`}
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>View GitHub Code</span>
-                    </a>
-                  )}
-                  {selectedProject.demoUrl && (
-                    <a
-                      href={selectedProject.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white flex items-center gap-2 shadow-md"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>Open Live Site</span>
-                    </a>
-                  )}
-                </div>
-
-              </motion.div>
             </div>
-          )}
-        </AnimatePresence>
-
+          </div>
+        )}
       </div>
     </section>
   );
