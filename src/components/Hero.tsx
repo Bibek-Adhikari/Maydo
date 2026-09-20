@@ -86,7 +86,7 @@ function Portrait({ light }: { light: boolean }) {
       </div>
 
       <div className={cx('absolute -right-2 sm:-right-4 -bottom-4 px-3 py-2 rounded-xl border text-[11px] font-mono font-semibold shadow-xl -rotate-2', light ? 'bg-white border-slate-200 text-slate-800' : 'bg-[#0d1526] border-white/10 text-slate-200')}>
-        5 apps live ↗
+        6 apps live ↗
       </div>
     </div>
   );
@@ -195,9 +195,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme }) => {
             {/* Proof stats */}
             <dl className={cx('mt-8 grid grid-cols-3 max-w-md divide-x rounded-2xl border overflow-hidden', light ? 'bg-white border-slate-200 divide-slate-200' : 'bg-white/[0.02] border-white/10 divide-white/10')}>
               {[
-                ['5', 'live apps'],
+                ['6', 'live apps'],
                 ['8', 'semesters of notes'],
-                ['1', 'client shipped'],
+                ['2', 'clients shipped'],
               ].map(([v, l]) => (
                 <div key={l} className="px-4 py-3.5 text-center sm:text-left sm:px-5">
                   <dt className="sr-only">{l}</dt>

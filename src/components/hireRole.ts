@@ -14,12 +14,13 @@ export const PROJECT_METRICS: Record<string, string> = {
   'bca-nepal': '8 semesters · notes + video',
   'cs-map': '5 subjects · 288+ hrs · quiz',
   'binayak-suppliers': 'Bilingual · 5000+ customers',
+  'dk-stationery': 'Hardware + stationery · Thimi',
 };
 
 // Role -> project ids (curated, not keyword guessing)
 export const ROLE_PROJECTS: Record<HireRole, string[] | null> = {
   all: null,
-  frontend: ['chat-adk', 'discover-nepal', 'binayak-suppliers'],
+  frontend: ['chat-adk', 'discover-nepal', 'binayak-suppliers', 'dk-stationery'],
   mobile: ['bca-nepal', 'cs-map', 'discover-nepal'],
   intern: ['bca-nepal', 'cs-map', 'chat-adk'],
 };

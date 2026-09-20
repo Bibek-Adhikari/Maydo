@@ -352,6 +352,22 @@ export const PROJECTS: Project[] = [
       "Catalog for cement, rods, pipes, paints & electricals",
       "10+ years experience & 5000+ customer trust showcase"
     ]
+  },
+  {
+    id: "dk-stationery",
+    title: "DK Stationery",
+    description: "Hardware & Stationery Business Website",
+    fullDescription: "Business website for D&K Hardware and Stationery at Kailash Chowk, Madhyapur Thimi, Nepal — showcasing hardware supplies and stationery products with store info, location, and contact for walk-in customers.",
+    category: "Business",
+    tags: ["React", "Tailwind", "Vercel"],
+    image: "https://image.thum.io/get/width/800/crop/600/viewportWidth/1200/https://dkstationery.vercel.app/",
+    demoUrl: "https://dkstationery.vercel.app/",
+    featured: true,
+    highlights: [
+      "Hardware & stationery product catalog for local shoppers",
+      "Store info — Kailash Chowk, Madhyapur Thimi, Nepal",
+      "Location & contact built for walk-in customers"
+    ]
   }
 ];
 
