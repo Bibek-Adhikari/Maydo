@@ -26,6 +26,7 @@ function ScrollProgress() {
       setW(max > 0 ? (h.scrollTop / max) * 100 : 0);
     };
     onScroll();
+    
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
